@@ -1,0 +1,21 @@
+# NOTT log summer 2026, tab "Dec 11". Source of truth for bias.
+# Header note: "Time Msac with window open. Clock reset frame, reset per frame."
+# IdleMode = ResetPerFrame (log header). No DAC telemetry read-back columns.
+# Hex is 10-bit with bit 15 enable; V = (reg & 0x3FF) * 1.953e-3.
+# Carry-forward: VRefMain=8210, VBiasPower=8720, CellDrain=8000, Drain=8000.
+# DSub starts 8100 until notes change it. VReset starts 8080.
+session,log_frame,log_type,log_reset,log_reads,log_drops,log_groups,size,dit,cold_wheel,warm_shutter,vreset_hex,dsub_hex,vrefmain_hex,clocking_log,idle_mode,notes,role,pair
+20261211162312,162312,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,8100,8210,Normal,ResetPerFrame,"Ok, retuned the voltages! Now 602c at 8210 and 6006 at 8720 (images look different), also created a new mcd file",settle,VR0.25_DS0.50
+20261211162333,162333,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,8100,8210,Normal,ResetPerFrame,"",use,VR0.25_DS0.50
+20261211162409,162409,UTR,1,10,0,1,Full,"1,48",Closed,Open,804D,8100,8210,Normal,ResetPerFrame,Now VReset = 804D (0.15V),settle,VR0.15_DS0.50
+20261211162429,162429,UTR,1,10,0,1,Full,"1,48",Closed,Open,804D,8100,8210,Normal,ResetPerFrame,"",use,VR0.15_DS0.50
+20261211162452,162452,UTR,1,10,0,1,Full,"1,48",Closed,Open,8066,8100,8210,Normal,ResetPerFrame,Now VReset = 8066 (0.2V),settle,VR0.20_DS0.50
+20261211162512,162512,UTR,1,10,0,1,Full,"1,48",Closed,Open,8066,8100,8210,Normal,ResetPerFrame,"",use,VR0.20_DS0.50
+20261211162534,162534,UTR,1,10,0,1,Full,"1,48",Closed,Open,809A,8100,8210,Normal,ResetPerFrame,Now VReset = 809A (0.3V),settle,VR0.30_DS0.50
+20261211162554,162554,UTR,1,10,0,1,Full,"1,48",Closed,Open,809A,8100,8210,Normal,ResetPerFrame,"",use,VR0.30_DS0.50
+20261211162628,162628,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,811A,8210,Normal,ResetPerFrame,"Now Vreset back at 8080, DSub = 811a (0.55V)",settle,DS0.55_VR0.25
+20261211162648,162648,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,811A,8210,Normal,ResetPerFrame,"",use,DS0.55_VR0.25
+20261211162709,162709,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,8133,8210,Normal,ResetPerFrame,Now DSub = 8133 (0.6V),settle,DS0.60_VR0.25
+20261211162729,162729,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,8133,8210,Normal,ResetPerFrame,"",use,DS0.60_VR0.25
+20261211162753,162753,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,8100,8210,Normal,ResetPerFrame,Back at Vreset 8080 and Dsub 8100 for baseline/hysteresis check,settle,HYST_VR0.25_DS0.50
+20261211162813,162813,UTR,1,10,0,1,Full,"1,48",Closed,Open,8080,8100,8210,Normal,ResetPerFrame,"",use,HYST_VR0.25_DS0.50
