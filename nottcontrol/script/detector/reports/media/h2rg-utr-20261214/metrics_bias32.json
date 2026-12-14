@@ -1,0 +1,1929 @@
+{
+  "extras": [
+    {
+      "note": "Long closed series 2000 NDR",
+      "sid": "20261214125447",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T11:54:47Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 2000,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41604.5,
+      "last_med": 41592.0,
+      "rst_med": 10519.5,
+      "cds_med": -25.0,
+      "n1_beam": 41725.0,
+      "rst_beam": 10552.0,
+      "cds_beam": -45.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41604.5,
+        "p01": 27475.1,
+        "p99": 43655.3,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41592.0,
+        "p01": 39318.55,
+        "p99": 43633.15,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10519.5,
+        "p01": 8670.2,
+        "p99": 12474.400000000001,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -0.012555361764966574,
+      "r2": 0.0011747041915224816,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T11:54:47Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ]
+    },
+    {
+      "note": "10 ramps of 100",
+      "sid": "20261214131034",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:10:34Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 1000,
+      "n_rst": 10,
+      "n_ramps": 10,
+      "n1_med": 41561.0,
+      "last_med": 41583.0,
+      "rst_med": 10536.5,
+      "cds_med": 5.5,
+      "n1_beam": 41686.0,
+      "rst_beam": 10567.0,
+      "cds_beam": -10.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41561.0,
+        "p01": 27183.3,
+        "p99": 43621.3,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41583.0,
+        "p01": 39308.05,
+        "p99": 43622.450000000004,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10536.5,
+        "p01": 8674.95,
+        "p99": 12493.850000000002,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": 1.2029684601113173,
+      "r2": 0.03008530359040249,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:10:34Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ]
+    }
+  ],
+  "bias": [
+    {
+      "sid": "20261214132843",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:28:44Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41593.5,
+      "last_med": 41585.0,
+      "rst_med": 10509.0,
+      "cds_med": -27.0,
+      "n1_beam": 41711.0,
+      "rst_beam": 10531.0,
+      "cds_beam": -33.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41593.5,
+        "p01": 27473.55,
+        "p99": 43657.0,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41585.0,
+        "p01": 39285.35,
+        "p99": 43638.0,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10509.0,
+        "p01": 8656.85,
+        "p99": 12464.05,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -2.7089672232529374,
+      "r2": 0.09595859480975233,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:28:44Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "132843",
+      "role": "settle",
+      "pair": "DS8100",
+      "dsub": "8100",
+      "vreset": "8080",
+      "notes": "Bias curve, ref with Dsub = 8100",
+      "dsub_v": 0.499968,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214132859",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:28:59Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41562.5,
+      "last_med": 41591.0,
+      "rst_med": 10508.5,
+      "cds_med": 8.0,
+      "n1_beam": 41682.0,
+      "rst_beam": 10530.0,
+      "cds_beam": 6.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41562.5,
+        "p01": 27027.35,
+        "p99": 43624.3,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41591.0,
+        "p01": 39324.1,
+        "p99": 43625.3,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10508.5,
+        "p01": 8661.6,
+        "p99": 12466.600000000002,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -1.340507111935683,
+      "r2": 0.03225073662394266,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:28:59Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "132859",
+      "role": "use",
+      "pair": "DS8100",
+      "dsub": "8100",
+      "vreset": "8080",
+      "notes": "",
+      "dsub_v": 0.499968,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133000",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:30:01Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41583.0,
+      "last_med": 41607.0,
+      "rst_med": 17469.0,
+      "cds_med": 9.0,
+      "n1_beam": 41689.0,
+      "rst_beam": 17494.0,
+      "cds_beam": 15.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41583.0,
+        "p01": 33129.0,
+        "p99": 43622.15,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41607.0,
+        "p01": 39382.35,
+        "p99": 43625.1,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 17469.0,
+        "p01": 15613.5,
+        "p99": 19429.550000000003,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": 1.2774273345701914,
+      "r2": 0.028712595705436567,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:30:01Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133000",
+      "role": "settle",
+      "pair": "DS80cd",
+      "dsub": "80cd",
+      "vreset": "8080",
+      "notes": "Dsub = 80cd (0.4V)",
+      "dsub_v": 0.400365,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133020",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:30:20Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41594.5,
+      "last_med": 41577.0,
+      "rst_med": 17464.5,
+      "cds_med": -29.0,
+      "n1_beam": 41720.0,
+      "rst_beam": 17492.0,
+      "cds_beam": -37.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41594.5,
+        "p01": 33496.6,
+        "p99": 43628.65,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41577.0,
+        "p01": 39315.4,
+        "p99": 43617.15,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 17464.5,
+        "p01": 15612.45,
+        "p99": 19427.9,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -0.14025974025974033,
+      "r2": 0.0003372803802736476,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:30:20Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133020",
+      "role": "use",
+      "pair": "DS80cd",
+      "dsub": "80cd",
+      "vreset": "8080",
+      "notes": "",
+      "dsub_v": 0.400365,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133106",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:31:07Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41616.5,
+      "last_med": 41612.0,
+      "rst_med": 21185.5,
+      "cds_med": -17.0,
+      "n1_beam": 41729.0,
+      "rst_beam": 21201.0,
+      "cds_beam": -8.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41616.5,
+        "p01": 36124.5,
+        "p99": 43631.1,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41612.0,
+        "p01": 39404.95,
+        "p99": 43611.35,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 21185.5,
+        "p01": 19339.85,
+        "p99": 23140.9,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -0.9288806431663572,
+      "r2": 0.013542072539615667,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:31:07Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133106",
+      "role": "settle",
+      "pair": "DS80b3",
+      "dsub": "80b3",
+      "vreset": "8080",
+      "notes": "Dsub = 80b3 (0.35V)",
+      "dsub_v": 0.34958700000000004,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133134",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:31:34Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41627.5,
+      "last_med": 41617.0,
+      "rst_med": 21207.0,
+      "cds_med": -21.0,
+      "n1_beam": 41740.0,
+      "rst_beam": 21224.0,
+      "cds_beam": -23.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41627.5,
+        "p01": 36141.35,
+        "p99": 43645.75,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41617.0,
+        "p01": 39401.4,
+        "p99": 43632.25,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 21207.0,
+        "p01": 19362.4,
+        "p99": 23160.65,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -0.5497835497835497,
+      "r2": 0.005122761207145164,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:31:34Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133134",
+      "role": "use",
+      "pair": "DS80b3",
+      "dsub": "80b3",
+      "vreset": "8080",
+      "notes": "",
+      "dsub_v": 0.34958700000000004,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133231",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:32:31Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41610.0,
+      "last_med": 41612.0,
+      "rst_med": 24558.5,
+      "cds_med": -11.0,
+      "n1_beam": 41750.0,
+      "rst_beam": 24579.0,
+      "cds_beam": -29.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41610.0,
+        "p01": 37843.55,
+        "p99": 43619.05,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41612.0,
+        "p01": 39397.0,
+        "p99": 43621.1,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 24558.5,
+        "p01": 22708.2,
+        "p99": 26521.2,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -1.1050092764378476,
+      "r2": 0.025355044055950304,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:32:31Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133231",
+      "role": "settle",
+      "pair": "DS809a",
+      "dsub": "809a",
+      "vreset": "8080",
+      "notes": "Dsub = 809a (0.3V)",
+      "dsub_v": 0.30076200000000003,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133244",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:32:44Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41628.0,
+      "last_med": 41642.5,
+      "rst_med": 24559.0,
+      "cds_med": 2.0,
+      "n1_beam": 41749.0,
+      "rst_beam": 24573.0,
+      "cds_beam": -10.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41628.0,
+        "p01": 37816.5,
+        "p99": 43646.1,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41642.5,
+        "p01": 39411.1,
+        "p99": 43658.0,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 24559.0,
+        "p01": 22715.35,
+        "p99": 26511.1,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -0.2270871985157699,
+      "r2": 0.0010570580494757098,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:32:44Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133244",
+      "role": "use",
+      "pair": "DS809a",
+      "dsub": "809a",
+      "vreset": "8080",
+      "notes": "",
+      "dsub_v": 0.30076200000000003,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133338",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:33:38Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41567.5,
+      "last_med": 41576.0,
+      "rst_med": 10529.0,
+      "cds_med": -11.0,
+      "n1_beam": 41684.0,
+      "rst_beam": 10546.0,
+      "cds_beam": -22.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41567.5,
+        "p01": 27093.1,
+        "p99": 43624.35,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41576.0,
+        "p01": 39301.8,
+        "p99": 43612.05,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10529.0,
+        "p01": 8680.6,
+        "p99": 12484.05,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -0.08423005565862697,
+      "r2": 0.00013443887443457622,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:33:38Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133338",
+      "role": "settle",
+      "pair": "DS8100h",
+      "dsub": "8100",
+      "vreset": "8080",
+      "notes": "Dsub = 8100, baseline check",
+      "dsub_v": 0.499968,
+      "vreset_v": 0.249984
+    },
+    {
+      "sid": "20261214133346",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:33:47Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 992,
+        "XSTOP": 1055,
+        "YSTART": 932,
+        "YSTOP": 995,
+        "NAXIS1": 64,
+        "NAXIS2": 64
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41563.5,
+      "last_med": 41567.5,
+      "rst_med": 10543.0,
+      "cds_med": -15.0,
+      "n1_beam": 41685.0,
+      "rst_beam": 10577.0,
+      "cds_beam": -22.0,
+      "beam_in": 1,
+      "beam_xy_win": [
+        12,
+        16
+      ],
+      "box": [
+        6,
+        27,
+        2,
+        23
+      ],
+      "n1_st": {
+        "med": 41563.5,
+        "p01": 27207.15,
+        "p99": 43616.4,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41567.5,
+        "p01": 39309.3,
+        "p99": 43603.25,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10543.0,
+        "p01": 8691.0,
+        "p99": 12497.900000000003,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -1.1532467532467532,
+      "r2": 0.019914820824785545,
+      "dit": 0.05,
+      "acqtime": "2026-12-14T12:33:47Z",
+      "clocking": 0,
+      "naxis": "64x64",
+      "win": [
+        992,
+        1055,
+        932,
+        995
+      ],
+      "frame": "133346",
+      "role": "use",
+      "pair": "DS8100h",
+      "dsub": "8100",
+      "vreset": "8080",
+      "notes": "",
+      "dsub_v": 0.499968,
+      "vreset_v": 0.249984
+    }
+  ],
+  "fit_n1": {
+    "slope": -356.4453033034052,
+    "intercept": 41741.308328954285,
+    "stderr": 62.6729209917749,
+    "r": -0.9704482109702279,
+    "r2": 0.9417697301753161,
+    "n": 4
+  },
+  "fit_rst": {
+    "slope": -70733.3494952365,
+    "intercept": 45855.98296549308,
+    "stderr": 529.4664908921866,
+    "r": -0.9999439736910554,
+    "r2": 0.999887950521058,
+    "n": 4
+  },
+  "fit_last": {
+    "slope": -259.17791161125115,
+    "intercept": 41707.35063058329,
+    "stderr": 155.5298641996475,
+    "r": -0.7624454036338307,
+    "r2": 0.5813229935223551,
+    "n": 4
+  },
+  "small": [
+    {
+      "sid": "20261214133532",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:35:32Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41567.5,
+      "last_med": 41552.0,
+      "rst_med": 10624.0,
+      "cds_med": -48.0,
+      "n1_beam": 41836.0,
+      "rst_beam": 11024.0,
+      "cds_beam": -57.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41567.5,
+        "p01": 27040.42,
+        "p99": 43543.08,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41552.0,
+        "p01": 39088.01,
+        "p99": 43556.43,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10624.0,
+        "p01": 8818.61,
+        "p99": 12570.56,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -3.4526901669758803,
+      "r2": 0.0055275336796380085,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:35:32Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133532",
+      "wheel": "Closed",
+      "beam": "OFF",
+      "role": "settle",
+      "notes": "Smaller win (1008, 1039) and (948, 979)"
+    },
+    {
+      "sid": "20261214133629",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:36:29Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41535.0,
+      "last_med": 41585.0,
+      "rst_med": 10622.0,
+      "cds_med": 16.0,
+      "n1_beam": 41795.0,
+      "rst_beam": 11015.0,
+      "cds_beam": 6.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41535.0,
+        "p01": 26881.11,
+        "p99": 43526.24,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41585.0,
+        "p01": 39115.24,
+        "p99": 43576.11,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10622.0,
+        "p01": 8811.92,
+        "p99": 12573.269999999999,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -9.0717377860235,
+      "r2": 0.052755868691703754,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:36:29Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133629",
+      "wheel": "Closed",
+      "beam": "OFF",
+      "role": "use",
+      "notes": ""
+    },
+    {
+      "sid": "20261214133651",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:36:51Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 1000,
+      "n_rst": 10,
+      "n_ramps": 10,
+      "n1_med": 41575.0,
+      "last_med": 41547.5,
+      "rst_med": 10574.0,
+      "cds_med": -55.5,
+      "n1_beam": 41833.0,
+      "rst_beam": 10977.0,
+      "cds_beam": -59.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41575.0,
+        "p01": 27059.81,
+        "p99": 43549.54,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41547.5,
+        "p01": 39067.01,
+        "p99": 43572.39,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10574.0,
+        "p01": 8770.23,
+        "p99": 12517.55,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -24.821892393320965,
+      "r2": 0.2056363416207658,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:36:51Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133651",
+      "wheel": "Closed",
+      "beam": "OFF",
+      "role": "10ramps",
+      "notes": "10 ramps"
+    },
+    {
+      "sid": "20261214133734",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:37:34Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41580.0,
+      "last_med": 41590.0,
+      "rst_med": 10609.0,
+      "cds_med": -19.0,
+      "n1_beam": 41835.0,
+      "rst_beam": 11006.0,
+      "cds_beam": -31.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41580.0,
+        "p01": 26716.88,
+        "p99": 43588.24,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41590.0,
+        "p01": 39131.41,
+        "p99": 43598.04,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10609.0,
+        "p01": 8792.91,
+        "p99": 12570.269999999999,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -9.926406926406926,
+      "r2": 0.049175481137945946,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:37:34Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133734",
+      "wheel": "Open",
+      "beam": "ON",
+      "role": "settle",
+      "notes": ""
+    },
+    {
+      "sid": "20261214133745",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:37:45Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 100,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41557.5,
+      "last_med": 41594.5,
+      "rst_med": 10616.0,
+      "cds_med": 9.0,
+      "n1_beam": 41804.0,
+      "rst_beam": 11010.0,
+      "cds_beam": 0.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41557.5,
+        "p01": 26593.43,
+        "p99": 43568.32,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41594.5,
+        "p01": 39136.1,
+        "p99": 43596.729999999996,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10616.0,
+        "p01": 8789.14,
+        "p99": 12583.97,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -12.254174397031537,
+      "r2": 0.09010887099050667,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:37:45Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133745",
+      "wheel": "Open",
+      "beam": "ON",
+      "role": "use",
+      "notes": ""
+    },
+    {
+      "sid": "20261214133805",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:38:06Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 1000,
+      "n_rst": 10,
+      "n_ramps": 10,
+      "n1_med": 41585.5,
+      "last_med": 41591.5,
+      "rst_med": 10588.0,
+      "cds_med": -28.0,
+      "n1_beam": 41846.0,
+      "rst_beam": 10990.0,
+      "cds_beam": -38.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41585.5,
+        "p01": 26801.81,
+        "p99": 43595.01,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41591.5,
+        "p01": 39127.48,
+        "p99": 43596.27,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10588.0,
+        "p01": 8780.46,
+        "p99": 12553.65,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": -8.672232529375385,
+      "r2": 0.04324629313169867,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:38:06Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133805",
+      "wheel": "Open",
+      "beam": "ON",
+      "role": "10ramps",
+      "notes": "10 ramps"
+    },
+    {
+      "sid": "20261214133826",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:38:26Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 2000,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41574.0,
+      "last_med": 41603.5,
+      "rst_med": 10603.5,
+      "cds_med": 2.0,
+      "n1_beam": 41824.0,
+      "rst_beam": 10986.0,
+      "cds_beam": -14.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41574.0,
+        "p01": 26508.58,
+        "p99": 43588.62,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41603.5,
+        "p01": 39137.86,
+        "p99": 43612.65,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10603.5,
+        "p01": 8789.76,
+        "p99": 12573.82,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": 0.2745794819331588,
+      "r2": 0.017274852376729304,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:38:26Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133826",
+      "wheel": "Open",
+      "beam": "ON",
+      "role": "long",
+      "notes": "Long ramp"
+    },
+    {
+      "sid": "20261214133924",
+      "cards": {
+        "FRMMODE": 1,
+        "CLOCKING": 0,
+        "AMPRESET": 0,
+        "GLBRESET": 0,
+        "NRESETS": 1,
+        "ACQTIME": "2026-12-14T12:39:24Z",
+        "ACQTYPE": 2,
+        "EXPTIME": 0.0,
+        "FRMTIME": 0,
+        "XSTART": 1008,
+        "XSTOP": 1039,
+        "YSTART": 948,
+        "YSTOP": 979,
+        "NAXIS1": 32,
+        "NAXIS2": 32
+      },
+      "n_sci": 2000,
+      "n_rst": 1,
+      "n_ramps": 1,
+      "n1_med": 41545.0,
+      "last_med": 41562.5,
+      "rst_med": 10601.5,
+      "cds_med": -6.0,
+      "n1_beam": 41815.0,
+      "rst_beam": 10987.0,
+      "cds_beam": -28.0,
+      "beam_in": 0,
+      "beam_xy_win": [
+        -4,
+        0
+      ],
+      "box": [
+        0,
+        11,
+        0,
+        7
+      ],
+      "n1_st": {
+        "med": 41545.0,
+        "p01": 26295.29,
+        "p99": 43569.08,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "last_st": {
+        "med": 41562.5,
+        "p01": 39089.92,
+        "p99": 43564.479999999996,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "rst_st": {
+        "med": 10601.5,
+        "p01": 8772.46,
+        "p99": 12575.509999999998,
+        "frac0": 0.0,
+        "frac65535": 0.0,
+        "clipped": 0,
+        "flag": "ok"
+      },
+      "slope": 0.17554332721916516,
+      "r2": 0.007370122172175608,
+      "dit": 0.01,
+      "acqtime": "2026-12-14T12:39:24Z",
+      "clocking": 0,
+      "naxis": "32x32",
+      "win": [
+        1008,
+        1039,
+        948,
+        979
+      ],
+      "frame": "133924",
+      "wheel": "Closed",
+      "beam": "OFF",
+      "role": "long",
+      "notes": "Long ramp"
+    }
+  ],
+  "onoff_32": {
+    "rst_all": -3.0,
+    "cds_all": -6.0,
+    "n1_all": 20.0,
+    "rst_beam": 10.0,
+    "cds_beam": -7.0,
+    "note": "21x21 clipped: beam X=1004 is 4 px left of XSTART=1008"
+  },
+  "long_oo": {
+    "rst_all": 0.0,
+    "cds_all": 9.0,
+    "n1_on": 41574.0,
+    "n1_off": 41545.0,
+    "d_on": 2.0,
+    "d_off": -6.0,
+    "slope_on": 0.2745794819331588,
+    "r2_on": 0.017274852376729304,
+    "slope_off": 0.17554332721916516,
+    "r2_off": 0.007370122172175608,
+    "rst_on": 10603.5,
+    "rst_off": 10601.5
+  },
+  "ramp_slopes": {
+    "OFF10": [
+      {
+        "ramp": 1,
+        "last": 41547.5,
+        "d": -55.5,
+        "slope": -24.821892393320965,
+        "r2": 0.2056363416207658
+      },
+      {
+        "ramp": 2,
+        "last": 41555.0,
+        "d": -38.0,
+        "slope": -8.58256029684601,
+        "r2": 0.045202136748208444
+      },
+      {
+        "ramp": 3,
+        "last": 41576.5,
+        "d": -14.0,
+        "slope": -0.5745207173778609,
+        "r2": 0.00020936839854248084
+      },
+      {
+        "ramp": 4,
+        "last": 41555.0,
+        "d": -20.0,
+        "slope": 1.8169449598021028,
+        "r2": 0.0022769457407371347
+      },
+      {
+        "ramp": 5,
+        "last": 41548.5,
+        "d": -32.0,
+        "slope": -11.290661719233146,
+        "r2": 0.06759486424469921
+      },
+      {
+        "ramp": 6,
+        "last": 41543.0,
+        "d": -29.0,
+        "slope": -0.7081014223871372,
+        "r2": 0.0002980913038905438
+      },
+      {
+        "ramp": 7,
+        "last": 41547.0,
+        "d": -47.0,
+        "slope": -8.818800247371675,
+        "r2": 0.046067110252752265
+      },
+      {
+        "ramp": 8,
+        "last": 41562.5,
+        "d": 3.0,
+        "slope": -0.0315398886827457,
+        "r2": 6.713964479952849e-07
+      },
+      {
+        "ramp": 9,
+        "last": 41552.5,
+        "d": -31.0,
+        "slope": 1.6116264687693258,
+        "r2": 0.0016969114045716235
+      },
+      {
+        "ramp": 10,
+        "last": 41576.0,
+        "d": -4.0,
+        "slope": -1.5219542362399505,
+        "r2": 0.0015096294282423925
+      }
+    ],
+    "ON10": [
+      {
+        "ramp": 1,
+        "last": 41591.5,
+        "d": -28.0,
+        "slope": -8.672232529375385,
+        "r2": 0.04324629313169867
+      },
+      {
+        "ramp": 2,
+        "last": 41573.5,
+        "d": -27.0,
+        "slope": 6.154607297464439,
+        "r2": 0.021678313625194817
+      },
+      {
+        "ramp": 3,
+        "last": 41566.0,
+        "d": -56.0,
+        "slope": -7.754483611626468,
+        "r2": 0.03609433435352775
+      },
+      {
+        "ramp": 4,
+        "last": 41590.0,
+        "d": -22.0,
+        "slope": 0.06740878169449487,
+        "r2": 2.8549007792421218e-06
+      },
+      {
+        "ramp": 5,
+        "last": 41587.0,
+        "d": -34.0,
+        "slope": -2.9777365491651198,
+        "r2": 0.006277360239317881
+      },
+      {
+        "ramp": 6,
+        "last": 41598.0,
+        "d": 0.0,
+        "slope": 7.4260977118119955,
+        "r2": 0.03189260068856861
+      },
+      {
+        "ramp": 7,
+        "last": 41584.0,
+        "d": -23.0,
+        "slope": -8.57699443413729,
+        "r2": 0.04961659613034089
+      },
+      {
+        "ramp": 8,
+        "last": 41579.5,
+        "d": -15.0,
+        "slope": -5.119356833642548,
+        "r2": 0.02465410219114486
+      },
+      {
+        "ramp": 9,
+        "last": 41585.5,
+        "d": -8.0,
+        "slope": -4.885590599876314,
+        "r2": 0.013349387011591878
+      },
+      {
+        "ramp": 10,
+        "last": 41589.0,
+        "d": -15.5,
+        "slope": -7.021026592455163,
+        "r2": 0.02628096478517566
+      }
+    ]
+  },
+  "hex_v": {
+    "8100": 0.499968,
+    "80cd": 0.400365,
+    "80b3": 0.34958700000000004,
+    "809a": 0.30076200000000003,
+    "8080": 0.249984
+  }
+}
