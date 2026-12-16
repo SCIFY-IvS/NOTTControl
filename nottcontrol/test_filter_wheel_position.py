@@ -53,10 +53,22 @@ except Exception:
     _nottcontrol.sensor_config_path = os.path.join(_pkg_dir, "sensors.ini")
     _nottcontrol.cryo_status_config_path = os.path.join(_pkg_dir, "cryo_status.ini")
 
+from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import QApplication, QComboBox, QLabel
 
 from nottcontrol.components.filterwheel.SMD_driver_ethernet import (
     SMD_driver_ethernet,
+)
+from nottcontrol.components.filterwheel_graphic import (
+    CLOSE_COLOUR,
+    OPEN_COLOUR,
+    PRISM_COLOUR,
+    FilterWheelGraphic,
+    clockwise_degrees,
+    sector_at,
+    sectors_for,
+    steps_under_pointer,
+    wheel_rotation_degrees,
 )
 from nottcontrol.components.filterwheel_position_panel import (
     FilterWheelPositionPanel,
@@ -368,6 +380,86 @@ class FilterWheelPositionTests(unittest.TestCase):
             MainWindow.refresh_status(gui)
         self.assertLess(time.perf_counter() - started, 1.0)
         self.assertIsNone(gui.filter_wheel_position_panel.steps)
+
+
+class WheelGraphicTests(unittest.TestCase):
+    """Angle of each named stop. Offscreen only: no main window, no socket."""
+
+    def test_each_stop_rotates_to_the_pointer(self) -> None:
+        full = 200
+        expected = {
+            0: 0.0,
+            40: 72.0,
+            80: 144.0,
+            120: 216.0,
+            160: 288.0,
+        }
+        for steps, clock in expected.items():
+            self.assertAlmostEqual(clockwise_degrees(steps, full), clock)
+            rotation = wheel_rotation_degrees(steps, full)
+            self.assertAlmostEqual(rotation, -clock)
+            self.assertAlmostEqual(steps_under_pointer(rotation, full), steps)
+
+    def test_home_counts_share_one_angle_inside_the_prism(self) -> None:
+        full = 200
+        home = clockwise_degrees(-4, full)
+        equivalent = clockwise_degrees(196, full)
+        self.assertAlmostEqual(home, 352.8)
+        self.assertAlmostEqual(home, equivalent)
+        self.assertAlmostEqual(
+            wheel_rotation_degrees(-4, full),
+            wheel_rotation_degrees(196, full),
+        )
+        self.assertAlmostEqual(steps_under_pointer(wheel_rotation_degrees(-4, full), full), 196.0)
+        wheel = load_filter_wheel_positions()
+        sectors = sectors_for(wheel)
+        self.assertEqual(
+            [sector.label for sector in sectors],
+            ["LR-prism", "OPEN", "CLOSE", "CLOSE", "OPEN"],
+        )
+        self.assertTrue(all(sector.width_steps == 40 for sector in sectors))
+        self.assertEqual(sector_at(sectors, -4, full).label, "LR-prism")
+        self.assertEqual(sector_at(sectors, 196, full).label, "LR-prism")
+        self.assertEqual(sector_at(sectors, 40, full).label, "OPEN")
+        self.assertEqual(sector_at(sectors, 80, full).label, "CLOSE")
+        self.assertEqual(sector_at(sectors, 120, full).label, "CLOSE")
+        self.assertEqual(sector_at(sectors, 160, full).label, "OPEN")
+
+    def test_drawn_wheel_puts_the_named_stop_under_the_pointer(self) -> None:
+        _qapp()
+        wheel = load_filter_wheel_positions()
+        graphic = FilterWheelGraphic(wheel)
+        graphic.resize(180, 210)
+        colours = {
+            0: PRISM_COLOUR,
+            40: OPEN_COLOUR,
+            80: CLOSE_COLOUR,
+            120: CLOSE_COLOUR,
+            160: OPEN_COLOUR,
+            -4: PRISM_COLOUR,
+            196: PRISM_COLOUR,
+        }
+        panel = FilterWheelPositionPanel(wheel)
+        for steps, colour in colours.items():
+            panel.set_steps(steps)
+            self.assertEqual(panel._graphic.steps(), float(steps))
+            self.assertAlmostEqual(
+                panel._graphic.rotation_degrees(),
+                wheel_rotation_degrees(steps, wheel.full_turn_steps),
+            )
+            graphic.set_steps(steps)
+            image = graphic.grab()
+            cx, cy, radius = graphic.dial_geometry()
+            # Inside the slice, clear of the hub and the rim.
+            x = int(round(cx))
+            y = int(round(cy - 0.62 * radius))
+            painted = QColor(image.toImage().pixel(x, y))
+            for channel, expected in (
+                (painted.red(), colour.red()),
+                (painted.green(), colour.green()),
+                (painted.blue(), colour.blue()),
+            ):
+                self.assertAlmostEqual(channel, expected, delta=8, msg=f"steps {steps}")
 
 
 if __name__ == "__main__":

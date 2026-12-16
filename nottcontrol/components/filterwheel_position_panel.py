@@ -6,6 +6,7 @@ from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import QGridLayout, QGroupBox, QLabel, QVBoxLayout, QWidget
 
 from nottcontrol.components.delay_lines_panel import PANEL_STYLE, _name_style
+from nottcontrol.components.filterwheel_graphic import FilterWheelGraphic
 from nottcontrol.filterwheel_positions import FilterWheelPositions, WheelStop
 
 
@@ -26,7 +27,7 @@ def _position_style(matched: WheelStop | str | None, *, missing: bool) -> str:
 
 
 class FilterWheelPositionPanel(QWidget):
-    """One row: the named stop and the encoder steps, or an em dash."""
+    """The named stop, and a wheel drawn at that same step count."""
 
     def __init__(self, wheel: FilterWheelPositions, parent=None):
         super().__init__(parent)
@@ -43,13 +44,15 @@ class FilterWheelPositionPanel(QWidget):
         grid.setHorizontalSpacing(10)
         grid.setVerticalSpacing(4)
 
+        self._graphic = FilterWheelGraphic(wheel)
         name = QLabel("Position")
         name.setStyleSheet(_name_style())
         self._value = QLabel("—")
         self._value.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         self._value.setStyleSheet(_position_style(None, missing=True))
-        grid.addWidget(name, 0, 0)
-        grid.addWidget(self._value, 0, 1)
+        grid.addWidget(self._graphic, 0, 0, 1, 2, Qt.AlignHCenter)
+        grid.addWidget(name, 1, 0)
+        grid.addWidget(self._value, 1, 1)
         outer.addWidget(box)
         self.set_steps(None)
 
@@ -57,3 +60,4 @@ class FilterWheelPositionPanel(QWidget):
         self._value.setText(self._wheel.format_position(steps))
         matched = None if steps is None else self._wheel.match(steps)
         self._value.setStyleSheet(_position_style(matched, missing=steps is None))
+        self._graphic.set_steps(steps)
