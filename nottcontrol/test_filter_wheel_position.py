@@ -462,5 +462,109 @@ class WheelGraphicTests(unittest.TestCase):
                 self.assertAlmostEqual(channel, expected, delta=8, msg=f"steps {steps}")
 
 
+class LargeWheelWindowTests(unittest.TestCase):
+    """The filter-wheel window's large disc. Offscreen, and no motor socket."""
+
+    def test_large_wheel_matches_each_named_stop(self) -> None:
+        _qapp()
+        wheel = load_filter_wheel_positions()
+        graphic = FilterWheelGraphic(wheel, span=440)
+        graphic.resize(graphic.sizeHint())
+        self.assertGreaterEqual(graphic.width(), 400)
+        colours = {
+            0: PRISM_COLOUR,
+            40: OPEN_COLOUR,
+            80: CLOSE_COLOUR,
+            120: CLOSE_COLOUR,
+            160: OPEN_COLOUR,
+            -4: PRISM_COLOUR,
+            196: PRISM_COLOUR,
+        }
+        expected_clock = {
+            0: 0.0,
+            40: 72.0,
+            80: 144.0,
+            120: 216.0,
+            160: 288.0,
+            -4: 352.8,
+            196: 352.8,
+        }
+        for steps, colour in colours.items():
+            graphic.set_steps(steps)
+            self.assertAlmostEqual(
+                graphic.rotation_degrees(),
+                -expected_clock[steps],
+            )
+            self.assertAlmostEqual(
+                steps_under_pointer(graphic.rotation_degrees(), wheel.full_turn_steps)
+                % wheel.full_turn_steps,
+                float(steps) % wheel.full_turn_steps,
+            )
+            image = graphic.grab().toImage()
+            cx, cy, radius = graphic.dial_geometry()
+            # Between the hub and the sector name, clear of the rim.
+            x = int(round(cx))
+            y = int(round(cy - 0.42 * radius))
+            painted = QColor(image.pixel(x, y))
+            for channel, expected in (
+                (painted.red(), colour.red()),
+                (painted.green(), colour.green()),
+                (painted.blue(), colour.blue()),
+            ):
+                self.assertAlmostEqual(channel, expected, delta=8, msg=f"steps {steps}")
+
+    def test_window_uses_the_large_wheel_and_keeps_move_and_home(self) -> None:
+        _qapp()
+
+        class _QuietDriver:
+            def __init__(self, *args, **kwargs):
+                self.moved = None
+                self.homed = False
+
+            def move_absolute_steps(self, steps: int) -> None:
+                self.moved = steps
+
+            def run_homing_procedure(self) -> None:
+                self.homed = True
+
+            def get_position(self, *, quiet: bool = False) -> float:
+                raise AssertionError("position poll must not run in this test")
+
+        with patch(
+            "nottcontrol.filterwheel_window.SMD_driver_ethernet",
+            _QuietDriver,
+        ):
+            window = FilterWheelWindow(None, None)
+        try:
+            window.t.stop()
+            graphic = window.ui.wheel_graphic
+            self.assertGreaterEqual(graphic.minimumWidth(), 400)
+            self.assertEqual(window.ui.btn_move.text(), "Move to stop")
+            self.assertEqual(window.ui.btn_home.text(), "Home")
+            self.assertEqual(window.ui.btn_move.size(), window.ui.btn_home.size())
+            self.assertEqual(window.ui.btn_move.width(), 168)
+            self.assertEqual(window.ui.btn_move.height(), 40)
+            self.assertIn("color: white", window.ui.btn_move.styleSheet())
+            self.assertIn("border: 1px solid", window.ui.btn_home.styleSheet())
+            self.assertTrue(window.ui.lbl_status.isHidden())
+
+            window.ui.cb_pos.setCurrentIndex(1)
+            window.ui.btn_move.click()
+            self.assertEqual(window.driver.moved, 40)
+            window.ui.btn_home.click()
+            self.assertTrue(window.driver.homed)
+
+            window.driver = type(window.driver)()
+            window.driver.get_position = lambda quiet=False: 120.0
+            window.driver.is_error_active = lambda: False
+            FilterWheelWindow.refresh(window)
+            self.assertEqual(graphic.steps(), 120.0)
+            self.assertAlmostEqual(graphic.rotation_degrees(), -216.0)
+            self.assertEqual(window.ui.lbl_position.text(), "CLOSE · 120 steps")
+        finally:
+            window.t.stop()
+            window.close()
+
+
 if __name__ == "__main__":
     unittest.main()

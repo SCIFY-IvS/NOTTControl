@@ -111,14 +111,23 @@ def _pie_sixteenths(start_steps: float, width_steps: float, full_turn_steps: int
 
 
 class FilterWheelGraphic(QWidget):
-    """The wheel, rotated to the same step count the position label shows."""
+    """The wheel, rotated to the same step count the position label shows.
 
-    def __init__(self, wheel: FilterWheelPositions, parent=None):
+    ``span`` is the disc's box in pixels. The main window uses the compact
+    default. The filter-wheel window passes a larger span; the stops,
+    colours, and rotation are the same drawing.
+    """
+
+    def __init__(self, wheel: FilterWheelPositions, parent=None, *, span: int | None = None):
         super().__init__(parent)
         self._wheel = wheel
         self._sectors = sectors_for(wheel)
         self._steps: float | None = None
-        self.setMinimumSize(248, 196)
+        self._span = span
+        if span is None:
+            self.setMinimumSize(248, 196)
+        else:
+            self.setMinimumSize(span, span + 36)
 
     def set_steps(self, steps: float | None) -> None:
         self._steps = None if steps is None else float(steps)
@@ -134,13 +143,16 @@ class FilterWheelGraphic(QWidget):
 
     def dial_geometry(self) -> tuple[float, float, float]:
         """Center and radius of the disc, in widget pixels."""
-        side = min(self.width(), max(self.height() - 22, 1))
+        reserve = 22 if self._span is None else 36
+        side = min(self.width(), max(self.height() - reserve, 1))
         return self.width() / 2.0, side / 2.0, side * 0.40
 
     def sizeHint(self):
         from PyQt5.QtCore import QSize
 
-        return QSize(248, 196)
+        if self._span is None:
+            return QSize(248, 196)
+        return QSize(self._span, self._span + 36)
 
     def paintEvent(self, _event) -> None:
         painter = QPainter(self)
@@ -150,6 +162,7 @@ class FilterWheelGraphic(QWidget):
         painter.rotate(self.rotation_degrees())
         self._paint_sectors(painter, radius)
         self._paint_home_mark(painter, radius)
+        self._paint_sector_names(painter, radius)
         painter.resetTransform()
         if self._steps is not None:
             self._paint_pointer(painter, cx, cy, radius)
@@ -161,7 +174,7 @@ class FilterWheelGraphic(QWidget):
         for sector in self._sectors:
             start, span = _pie_sixteenths(sector.start_steps, sector.width_steps, full)
             colour = sector_colour(sector.label)
-            painter.setPen(QPen(QColor(255, 255, 255), 1.5))
+            painter.setPen(QPen(QColor(255, 255, 255), max(1.5, radius / 90.0)))
             painter.setBrush(colour)
             painter.drawPie(
                 int(round(rect[0])),
@@ -182,41 +195,71 @@ class FilterWheelGraphic(QWidget):
         )
         inner = radius * 0.78
         outer = radius * 0.98
-        painter.setPen(QPen(HOME_COLOUR, 2.5))
+        painter.setPen(QPen(HOME_COLOUR, max(2.5, radius / 40.0)))
         painter.drawLine(
             QPointF(inner * math.sin(clock), -inner * math.cos(clock)),
             QPointF(outer * math.sin(clock), -outer * math.cos(clock)),
         )
 
+    def _paint_sector_names(self, painter: QPainter, radius: float) -> None:
+        """Name each slice on the large wheel. The compact wheel keeps the legend only."""
+        if radius < 110:
+            return
+        full = self._wheel.full_turn_steps
+        font = painter.font()
+        font.setPointSize(11)
+        font.setBold(True)
+        painter.setFont(font)
+        text_radius = radius * 0.62
+        for sector in self._sectors:
+            mid_steps = (sector.start_steps + sector.width_steps / 2.0) % full
+            clock = math.radians(clockwise_degrees(mid_steps, full))
+            painter.save()
+            painter.translate(text_radius * math.sin(clock), -text_radius * math.cos(clock))
+            painter.rotate(-self.rotation_degrees())
+            name = sector.label.strip().upper()
+            painter.setPen(QColor(60, 36, 8) if name not in {"OPEN", "CLOSE"} else QColor(255, 255, 255))
+            painter.drawText(
+                int(-52),
+                int(-12),
+                104,
+                24,
+                int(Qt.AlignCenter),
+                sector.label,
+            )
+            painter.restore()
+
     def _paint_pointer(self, painter: QPainter, cx: float, cy: float, radius: float) -> None:
+        scale = max(radius / 70.0, 1.0)
         tip_y = cy - radius - 1
         painter.setPen(Qt.NoPen)
         painter.setBrush(POINTER_COLOUR)
         painter.drawPolygon(
             QPointF(cx, tip_y),
-            QPointF(cx - 6, tip_y - 11),
-            QPointF(cx + 6, tip_y - 11),
+            QPointF(cx - 6 * scale, tip_y - 11 * scale),
+            QPointF(cx + 6 * scale, tip_y - 11 * scale),
         )
 
     def _paint_legend(self, painter: QPainter) -> None:
         painter.setPen(QColor(40, 40, 40))
         font = painter.font()
-        font.setPointSize(8)
+        font.setPointSize(8 if self.height() < 280 else 12)
         painter.setFont(font)
         entries = (
             (PRISM_COLOUR, "LR-prism"),
             (OPEN_COLOUR, "OPEN"),
             (CLOSE_COLOUR, "CLOSE"),
         )
-        y = self.height() - 16
+        swatch = 10 if self.height() < 280 else 14
+        y = self.height() - swatch - 8
         metrics = painter.fontMetrics()
-        widths = [10 + 4 + metrics.horizontalAdvance(label) for _colour, label in entries]
-        total = sum(widths) + 12 * (len(entries) - 1)
+        widths = [swatch + 6 + metrics.horizontalAdvance(label) for _colour, label in entries]
+        total = sum(widths) + 14 * (len(entries) - 1)
         x = max(4.0, (self.width() - total) / 2.0)
         for (colour, label), width in zip(entries, widths):
             painter.setBrush(colour)
             painter.setPen(Qt.NoPen)
-            painter.drawRect(int(x), y, 10, 10)
+            painter.drawRect(int(x), y, swatch, swatch)
             painter.setPen(QColor(40, 40, 40))
-            painter.drawText(int(x) + 14, y + 9, label)
-            x += width + 12
+            painter.drawText(int(x) + swatch + 6, y + swatch - 2, label)
+            x += width + 14
