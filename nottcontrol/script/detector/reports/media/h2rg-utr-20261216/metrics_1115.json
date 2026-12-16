@@ -1,0 +1,91 @@
+{
+  "window": {
+    "nx": 18,
+    "ny": 32,
+    "x0": 1006,
+    "x1": 1023,
+    "y0": 948,
+    "y1": 979
+  },
+  "beam": {
+    "x": 1004,
+    "y": 948,
+    "inside": false,
+    "nearest": [
+      1006,
+      948
+    ]
+  },
+  "rules": "raw ADU after BZERO=32768; no channel-reference correction; no _R on disk",
+  "dit_s": 0.01,
+  "frames": [
+    {
+      "folder": "20261216111508",
+      "frame": "111508",
+      "cold": "Open",
+      "role": "settle",
+      "clocking": 1,
+      "n_ndr": 200,
+      "n_reset_files": 0,
+      "ndr1_med": 40057.0,
+      "ndr2_med": 40199.5,
+      "last_med": 40207.5,
+      "nearest_ndr1": 44765.0,
+      "nearest_ndr2": 44440.0,
+      "nearest_last": 44456.0,
+      "row948_ndr1_med": 18096.5,
+      "row948_ndr2_minus_ndr1": 22605.0
+    },
+    {
+      "folder": "20261216111529",
+      "frame": "111529",
+      "cold": "Open",
+      "role": "use",
+      "clocking": 1,
+      "n_ndr": 200,
+      "n_reset_files": 0,
+      "ndr1_med": 40058.0,
+      "ndr2_med": 40205.5,
+      "last_med": 40213.0,
+      "nearest_ndr1": 44781.0,
+      "nearest_ndr2": 44452.0,
+      "nearest_last": 44479.0,
+      "row948_ndr1_med": 18070.5,
+      "row948_ndr2_minus_ndr1": 22637.0
+    },
+    {
+      "folder": "20261216111605",
+      "frame": "111605",
+      "cold": "Closed",
+      "role": "settle",
+      "clocking": 1,
+      "n_ndr": 200,
+      "n_reset_files": 0,
+      "ndr1_med": 39299.5,
+      "ndr2_med": 40013.0,
+      "last_med": 40018.0,
+      "nearest_ndr1": 44587.0,
+      "nearest_ndr2": 43982.0,
+      "nearest_last": 43976.0,
+      "row948_ndr1_med": 17508.0,
+      "row948_ndr2_minus_ndr1": 22923.0
+    },
+    {
+      "folder": "20261216111619",
+      "frame": "111619",
+      "cold": "Closed",
+      "role": "use",
+      "clocking": 1,
+      "n_ndr": 200,
+      "n_reset_files": 0,
+      "ndr1_med": 39283.0,
+      "ndr2_med": 40041.5,
+      "last_med": 40026.5,
+      "nearest_ndr1": 44594.0,
+      "nearest_ndr2": 44011.0,
+      "nearest_last": 43978.0,
+      "row948_ndr1_med": 17490.5,
+      "row948_ndr2_minus_ndr1": 22948.0
+    }
+  ]
+}

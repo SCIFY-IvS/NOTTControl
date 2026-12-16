@@ -1,0 +1,89 @@
+{
+  "window": {
+    "nx": 14,
+    "ny": 32,
+    "x0": 1010,
+    "x1": 1023,
+    "y0": 948,
+    "y1": 979
+  },
+  "beam": {
+    "x": 1004,
+    "y": 948,
+    "inside": false,
+    "nearest": [
+      1010,
+      948
+    ]
+  },
+  "rules": "raw ADU after BZERO=32768; no channel-reference correction; no _R on disk",
+  "dit_s": 0.01,
+  "log_reads": 200,
+  "frames": [
+    {
+      "folder": "20261216112553",
+      "frame": "112553",
+      "cold": "Closed",
+      "n_ndr": 188,
+      "n_reset_files": 0,
+      "clocking": 1,
+      "ndr1_med": 40114.5,
+      "ndr2_med": 40142.0,
+      "last_med": 40125.0,
+      "nearest_ndr1": 42097.0,
+      "nearest_last": 42120.0
+    },
+    {
+      "folder": "20261216112625",
+      "frame": "112625",
+      "cold": "Closed",
+      "n_ndr": 170,
+      "n_reset_files": 0,
+      "clocking": 1,
+      "ndr1_med": 40118.5,
+      "ndr2_med": 40120.0,
+      "last_med": 40121.0,
+      "nearest_ndr1": 42120.0,
+      "nearest_last": 42150.0
+    },
+    {
+      "folder": "20261216112703",
+      "frame": "112703",
+      "cold": "Closed",
+      "n_ndr": 154,
+      "n_reset_files": 0,
+      "clocking": 1,
+      "ndr1_med": 40139.5,
+      "ndr2_med": 40112.5,
+      "last_med": 40126.5,
+      "nearest_ndr1": 42118.0,
+      "nearest_last": 42103.0
+    },
+    {
+      "folder": "20261216112817",
+      "frame": "112817",
+      "cold": "Open",
+      "n_ndr": 170,
+      "n_reset_files": 0,
+      "clocking": 1,
+      "ndr1_med": 40326.0,
+      "ndr2_med": 40325.5,
+      "last_med": 40311.0,
+      "nearest_ndr1": 43087.0,
+      "nearest_last": 43073.0
+    },
+    {
+      "folder": "20261216112826",
+      "frame": "112826",
+      "cold": "Open",
+      "n_ndr": 178,
+      "n_reset_files": 0,
+      "clocking": 1,
+      "ndr1_med": 40326.5,
+      "ndr2_med": 40311.5,
+      "last_med": 40319.0,
+      "nearest_ndr1": 43107.0,
+      "nearest_last": 43093.0
+    }
+  ]
+}

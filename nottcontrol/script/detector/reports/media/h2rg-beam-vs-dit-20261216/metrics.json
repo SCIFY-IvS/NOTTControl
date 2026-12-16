@@ -1,0 +1,1768 @@
+{
+  "units": "ADU after BZERO=32768; no channel-reference correction",
+  "frame_time": "log DIT. FITS FRMTIME is 0 on windows and 1 on full frames; EXPTIME is 0. ACQTIME is on NDR1 only.",
+  "pixel_time": "32\u00d732 = 10 ms scaled by npix, except full frame = 1.48 s",
+  "beam": [
+    985,
+    945
+  ],
+  "spot": "21\u00d721",
+  "channels_in_spot": [],
+  "folders": [
+    {
+      "folder": "20261216115750",
+      "frame": "115750",
+      "log": "ON",
+      "cold": "Open",
+      "note": "32x32 window, Smaller win (969, 1000) and (929,960)",
+      "dit_s": 0.01,
+      "drops": 0,
+      "spacing_s": 0.01,
+      "pixel_time_s": 0.01,
+      "nx": 32,
+      "ny": 32,
+      "x0": 969,
+      "x1": 1000,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T10:57:50Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9959.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 40343.0,
+      "spot_ndr2": 40353.0,
+      "spot_last": 40322.0
+    },
+    {
+      "folder": "20261216115840",
+      "frame": "115840",
+      "log": "ON",
+      "cold": "Open",
+      "note": "",
+      "dit_s": 0.01,
+      "drops": 0,
+      "spacing_s": 0.01,
+      "pixel_time_s": 0.01,
+      "nx": 32,
+      "ny": 32,
+      "x0": 969,
+      "x1": 1000,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T10:58:41Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9951.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 40351.0,
+      "spot_ndr2": 40341.0,
+      "spot_last": 40366.0
+    },
+    {
+      "folder": "20261216115928",
+      "frame": "115928",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "",
+      "dit_s": 0.01,
+      "drops": 0,
+      "spacing_s": 0.01,
+      "pixel_time_s": 0.01,
+      "nx": 32,
+      "ny": 32,
+      "x0": 969,
+      "x1": 1000,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T10:59:28Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9941.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39901.0,
+      "spot_ndr2": 39897.0,
+      "spot_last": 39876.0
+    },
+    {
+      "folder": "20261216115941",
+      "frame": "115941",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "",
+      "dit_s": 0.01,
+      "drops": 0,
+      "spacing_s": 0.01,
+      "pixel_time_s": 0.01,
+      "nx": 32,
+      "ny": 32,
+      "x0": 969,
+      "x1": 1000,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T10:59:42Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9951.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 1024,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39905.0,
+      "spot_ndr2": 39880.0,
+      "spot_last": 39869.0
+    },
+    {
+      "folder": "20261216120046",
+      "frame": "120046",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "64x64 window, Smaller win (953, 1016) and (913, 976)",
+      "dit_s": 0.05,
+      "drops": 0,
+      "spacing_s": 0.05,
+      "pixel_time_s": 0.02,
+      "nx": 64,
+      "ny": 32,
+      "x0": 953,
+      "x1": 1016,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "FITS (953\u20131016, 929\u2013960) != expected (953\u20131016, 913\u2013976)",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:00:46Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9775.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39692.0,
+      "spot_ndr2": 39704.0,
+      "spot_last": 39691.0
+    },
+    {
+      "folder": "20261216120058",
+      "frame": "120058",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "",
+      "dit_s": 0.05,
+      "drops": 0,
+      "spacing_s": 0.05,
+      "pixel_time_s": 0.02,
+      "nx": 64,
+      "ny": 32,
+      "x0": 953,
+      "x1": 1016,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "FITS (953\u20131016, 929\u2013960) != expected (953\u20131016, 913\u2013976)",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:00:58Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9782.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39698.0,
+      "spot_ndr2": 39691.0,
+      "spot_last": 39709.0
+    },
+    {
+      "folder": "20261216120148",
+      "frame": "120148",
+      "log": "ON",
+      "cold": "Open",
+      "note": "Open",
+      "dit_s": 0.05,
+      "drops": 0,
+      "spacing_s": 0.05,
+      "pixel_time_s": 0.02,
+      "nx": 64,
+      "ny": 32,
+      "x0": 953,
+      "x1": 1016,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "FITS (953\u20131016, 929\u2013960) != expected (953\u20131016, 913\u2013976)",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:01:48Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9786.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 40168.0,
+      "spot_ndr2": 40167.0,
+      "spot_last": 40162.0
+    },
+    {
+      "folder": "20261216120156",
+      "frame": "120156",
+      "log": "ON",
+      "cold": "Open",
+      "note": "",
+      "dit_s": 0.05,
+      "drops": 0,
+      "spacing_s": 0.05,
+      "pixel_time_s": 0.02,
+      "nx": 64,
+      "ny": 32,
+      "x0": 953,
+      "x1": 1016,
+      "y0": 929,
+      "y1": 960,
+      "full": false,
+      "geometry": "FITS (953\u20131016, 929\u2013960) != expected (953\u20131016, 913\u2013976)",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:01:57Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 0,
+      "reset_spot": 9774.0,
+      "reset_back": NaN,
+      "clip": {
+        "ndr1": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 2048,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 40167.0,
+      "spot_ndr2": 40157.0,
+      "spot_last": 40154.0
+    },
+    {
+      "folder": "20261216120254",
+      "frame": "120254",
+      "log": "ON",
+      "cold": "Open",
+      "note": "128x128 window, Smaller win (921, 1048) and (881, 1008)",
+      "dit_s": 0.17,
+      "drops": 0,
+      "spacing_s": 0.17,
+      "pixel_time_s": 0.16,
+      "nx": 128,
+      "ny": 128,
+      "x0": 921,
+      "x1": 1048,
+      "y0": 881,
+      "y1": 1008,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:02:54Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 4939,
+      "reset_spot": 9924.0,
+      "reset_back": 9788.0,
+      "clip": {
+        "ndr1": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 40014.0,
+      "spot_ndr2": 40030.0,
+      "spot_last": 40035.0
+    },
+    {
+      "folder": "20261216120337",
+      "frame": "120337",
+      "log": "ON",
+      "cold": "Open",
+      "note": "",
+      "dit_s": 0.17,
+      "drops": 0,
+      "spacing_s": 0.17,
+      "pixel_time_s": 0.16,
+      "nx": 128,
+      "ny": 128,
+      "x0": 921,
+      "x1": 1048,
+      "y0": 881,
+      "y1": 1008,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:03:37Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 4939,
+      "reset_spot": 9925.0,
+      "reset_back": 9785.0,
+      "clip": {
+        "ndr1": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 40013.0,
+      "spot_ndr2": 40004.0,
+      "spot_last": 40008.0
+    },
+    {
+      "folder": "20261216120408",
+      "frame": "120408",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "Close",
+      "dit_s": 0.17,
+      "drops": 0,
+      "spacing_s": 0.17,
+      "pixel_time_s": 0.16,
+      "nx": 128,
+      "ny": 128,
+      "x0": 921,
+      "x1": 1048,
+      "y0": 881,
+      "y1": 1008,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:04:08Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 4939,
+      "reset_spot": 9923.0,
+      "reset_back": 9785.0,
+      "clip": {
+        "ndr1": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39509.0,
+      "spot_ndr2": 39551.0,
+      "spot_last": 39533.0
+    },
+    {
+      "folder": "20261216120431",
+      "frame": "120431",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "",
+      "dit_s": 0.17,
+      "drops": 0,
+      "spacing_s": 0.17,
+      "pixel_time_s": 0.16,
+      "nx": 128,
+      "ny": 128,
+      "x0": 921,
+      "x1": 1048,
+      "y0": 881,
+      "y1": 1008,
+      "full": false,
+      "geometry": "matches FITS expectation",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:04:32Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 4939,
+      "reset_spot": 9925.0,
+      "reset_back": 9787.0,
+      "clip": {
+        "ndr1": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 16384,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39553.0,
+      "spot_ndr2": 39518.0,
+      "spot_last": 39554.0
+    },
+    {
+      "folder": "20261216120702",
+      "frame": "120702",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "256x256 window, Smaller win (857, 1012) and (817, 1072)",
+      "dit_s": 0.68,
+      "drops": 0,
+      "spacing_s": 0.68,
+      "pixel_time_s": 0.64,
+      "nx": 256,
+      "ny": 256,
+      "x0": 857,
+      "x1": 1112,
+      "y0": 817,
+      "y1": 1072,
+      "full": false,
+      "geometry": "matches 857\u20131112, not the alternate 832\u20131087",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:07:03Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10142.0,
+      "reset_back": 9656.0,
+      "clip": {
+        "ndr1": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39367.0,
+      "spot_ndr2": 39379.0,
+      "spot_last": 39380.0
+    },
+    {
+      "folder": "20261216120823",
+      "frame": "120823",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "",
+      "dit_s": 0.68,
+      "drops": 0,
+      "spacing_s": 0.68,
+      "pixel_time_s": 0.64,
+      "nx": 256,
+      "ny": 256,
+      "x0": 857,
+      "x1": 1112,
+      "y0": 817,
+      "y1": 1072,
+      "full": false,
+      "geometry": "matches 857\u20131112, not the alternate 832\u20131087",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:08:24Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10133.0,
+      "reset_back": 9655.0,
+      "clip": {
+        "ndr1": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39370.0,
+      "spot_ndr2": 39356.0,
+      "spot_last": 39378.0
+    },
+    {
+      "folder": "20261216120935",
+      "frame": "120935",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "",
+      "dit_s": 0.68,
+      "drops": 0,
+      "spacing_s": 0.68,
+      "pixel_time_s": 0.64,
+      "nx": 256,
+      "ny": 256,
+      "x0": 857,
+      "x1": 1112,
+      "y0": 817,
+      "y1": 1072,
+      "full": false,
+      "geometry": "matches 857\u20131112, not the alternate 832\u20131087",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:09:36Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10133.0,
+      "reset_back": 9650.0,
+      "clip": {
+        "ndr1": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39369.0,
+      "spot_ndr2": 39369.0,
+      "spot_last": 39354.0
+    },
+    {
+      "folder": "20261216121227",
+      "frame": "121227",
+      "log": "ON",
+      "cold": "Open",
+      "note": "",
+      "dit_s": 0.68,
+      "drops": 0,
+      "spacing_s": 0.68,
+      "pixel_time_s": 0.64,
+      "nx": 256,
+      "ny": 256,
+      "x0": 857,
+      "x1": 1112,
+      "y0": 817,
+      "y1": 1072,
+      "full": false,
+      "geometry": "matches 857\u20131112, not the alternate 832\u20131087",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:12:27Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10137.0,
+      "reset_back": 9652.0,
+      "clip": {
+        "ndr1": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39887.0,
+      "spot_ndr2": 39875.0,
+      "spot_last": 39855.0
+    },
+    {
+      "folder": "20261216121420",
+      "frame": "121420",
+      "log": "ON",
+      "cold": "Open",
+      "note": "",
+      "dit_s": 0.68,
+      "drops": 0,
+      "spacing_s": 0.68,
+      "pixel_time_s": 0.64,
+      "nx": 256,
+      "ny": 256,
+      "x0": 857,
+      "x1": 1112,
+      "y0": 817,
+      "y1": 1072,
+      "full": false,
+      "geometry": "matches 857\u20131112, not the alternate 832\u20131087",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 0.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:14:21Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10123.0,
+      "reset_back": 9642.0,
+      "clip": {
+        "ndr1": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 65536,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 39888.0,
+      "spot_ndr2": 39884.0,
+      "spot_last": 39894.0
+    },
+    {
+      "folder": "20261216121540",
+      "frame": "121540",
+      "log": "ON",
+      "cold": "Open",
+      "note": "Full frame",
+      "dit_s": 1.4,
+      "drops": 0,
+      "spacing_s": 1.4,
+      "pixel_time_s": 1.48,
+      "nx": 2048,
+      "ny": 2048,
+      "x0": 0,
+      "x1": 2047,
+      "y0": 0,
+      "y1": 2047,
+      "full": true,
+      "geometry": "full frame, no XSTART/YSTART",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 1.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:15:42Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10863.0,
+      "reset_back": 10127.0,
+      "clip": {
+        "ndr1": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 38859.0,
+      "spot_ndr2": 38824.0,
+      "spot_last": 38752.0
+    },
+    {
+      "folder": "20261216121825",
+      "frame": "121825",
+      "log": "OFF",
+      "cold": "Closed",
+      "note": "Closed",
+      "dit_s": 1.4,
+      "drops": 0,
+      "spacing_s": 1.4,
+      "pixel_time_s": 1.48,
+      "nx": 2048,
+      "ny": 2048,
+      "x0": 0,
+      "x1": 2047,
+      "y0": 0,
+      "y1": 2047,
+      "full": true,
+      "geometry": "full frame, no XSTART/YSTART",
+      "clocking": 0,
+      "ampreset": 0,
+      "glbreset": 0,
+      "nresets": 1,
+      "frmtime": 1.0,
+      "exptime": 0.0,
+      "acqtime": "2026-12-16T11:18:26Z",
+      "acqtime_ndr2": "",
+      "n_ndr": 100,
+      "has_reset": true,
+      "n_annulus": 19333,
+      "reset_spot": 10769.0,
+      "reset_back": 10047.0,
+      "clip": {
+        "ndr1": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "ndr2": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "last": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        },
+        "reset": {
+          "n": 4194304,
+          "frac0": 0.0,
+          "frac65535": 0.0
+        }
+      },
+      "channels_in_spot": [],
+      "spot_ndr1": 38130.0,
+      "spot_ndr2": 38137.0,
+      "spot_last": 38123.0
+    }
+  ],
+  "sizes": [
+    {
+      "size": "32\u00d732",
+      "dit_s": 0.01,
+      "spacing_s": 0.01,
+      "pixel_time_s": 0.01,
+      "drops": 0,
+      "n_on": 2,
+      "n_off": 2,
+      "on": [
+        "115750",
+        "115840"
+      ],
+      "off": [
+        "115928",
+        "115941"
+      ],
+      "geometry": "matches FITS expectation",
+      "window": [
+        969,
+        1000,
+        929,
+        960
+      ],
+      "clocking": 0,
+      "n_annulus": 0,
+      "have_background": false,
+      "channels_in_spot": [],
+      "ndr1_spot": 457.0,
+      "cds2_spot": 25.0,
+      "cds_last_spot": 39.5,
+      "reset_spot": 10.5,
+      "ndr1_back": null,
+      "cds2_back": null,
+      "cds_last_back": null,
+      "reset_back": null,
+      "repeat_on": 8.0,
+      "repeat_off": 4.0,
+      "crop_x0": 969,
+      "crop_y0": 929,
+      "clip": {
+        "115750": {
+          "ndr1": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "115840": {
+          "ndr1": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "115928": {
+          "ndr1": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "115941": {
+          "ndr1": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 1024,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        }
+      },
+      "order": [
+        "115750 ON",
+        "115840 ON",
+        "115928 OFF",
+        "115941 OFF"
+      ]
+    },
+    {
+      "size": "64\u00d732",
+      "dit_s": 0.05,
+      "spacing_s": 0.05,
+      "pixel_time_s": 0.02,
+      "drops": 0,
+      "n_on": 2,
+      "n_off": 2,
+      "on": [
+        "120148",
+        "120156"
+      ],
+      "off": [
+        "120046",
+        "120058"
+      ],
+      "geometry": "FITS (953\u20131016, 929\u2013960) != expected (953\u20131016, 913\u2013976)",
+      "window": [
+        953,
+        1016,
+        929,
+        960
+      ],
+      "clocking": 0,
+      "n_annulus": 0,
+      "have_background": false,
+      "channels_in_spot": [],
+      "ndr1_spot": 498.5,
+      "cds2_spot": 2.5,
+      "cds_last_spot": -9.0,
+      "reset_spot": 1.5,
+      "ndr1_back": null,
+      "cds2_back": null,
+      "cds_last_back": null,
+      "reset_back": null,
+      "repeat_on": 1.0,
+      "repeat_off": 6.0,
+      "crop_x0": 953,
+      "crop_y0": 929,
+      "clip": {
+        "120046": {
+          "ndr1": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120058": {
+          "ndr1": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120148": {
+          "ndr1": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120156": {
+          "ndr1": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 2048,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        }
+      },
+      "order": [
+        "120046 OFF",
+        "120058 OFF",
+        "120148 ON",
+        "120156 ON"
+      ]
+    },
+    {
+      "size": "128\u00d7128",
+      "dit_s": 0.17,
+      "spacing_s": 0.17,
+      "pixel_time_s": 0.16,
+      "drops": 0,
+      "n_on": 2,
+      "n_off": 2,
+      "on": [
+        "120254",
+        "120337"
+      ],
+      "off": [
+        "120408",
+        "120431"
+      ],
+      "geometry": "matches FITS expectation",
+      "window": [
+        921,
+        1048,
+        881,
+        1008
+      ],
+      "clocking": 0,
+      "n_annulus": 4939,
+      "have_background": true,
+      "channels_in_spot": [],
+      "ndr1_spot": 503.0,
+      "cds2_spot": -3.0,
+      "cds_last_spot": 3.0,
+      "reset_spot": 0.0,
+      "ndr1_back": 87.0,
+      "cds2_back": 7.0,
+      "cds_last_back": 8.5,
+      "reset_back": -1.0,
+      "repeat_on": 1.0,
+      "repeat_off": 44.0,
+      "crop_x0": 921,
+      "crop_y0": 881,
+      "clip": {
+        "120254": {
+          "ndr1": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120337": {
+          "ndr1": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120408": {
+          "ndr1": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120431": {
+          "ndr1": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 16384,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        }
+      },
+      "order": [
+        "120254 ON",
+        "120337 ON",
+        "120408 OFF",
+        "120431 OFF"
+      ]
+    },
+    {
+      "size": "256\u00d7256",
+      "dit_s": 0.68,
+      "spacing_s": 0.68,
+      "pixel_time_s": 0.64,
+      "drops": 0,
+      "n_on": 2,
+      "n_off": 3,
+      "on": [
+        "121227",
+        "121420"
+      ],
+      "off": [
+        "120702",
+        "120823",
+        "120935"
+      ],
+      "geometry": "matches 857\u20131112, not the alternate 832\u20131087",
+      "window": [
+        857,
+        1112,
+        817,
+        1072
+      ],
+      "clocking": 0,
+      "n_annulus": 19333,
+      "have_background": true,
+      "channels_in_spot": [],
+      "ndr1_spot": 509.83333333333576,
+      "cds2_spot": -7.166666666664241,
+      "cds_last_spot": -12.166666666671517,
+      "reset_spot": -4.0,
+      "ndr1_back": 105.66666666666424,
+      "cds2_back": -7.666666666671517,
+      "cds_last_back": -13.0,
+      "reset_back": -7.33333333333303,
+      "repeat_on": 1.0,
+      "repeat_off": 3.0,
+      "crop_x0": 857,
+      "crop_y0": 817,
+      "clip": {
+        "120702": {
+          "ndr1": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120823": {
+          "ndr1": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "120935": {
+          "ndr1": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "121227": {
+          "ndr1": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "121420": {
+          "ndr1": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 65536,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        }
+      },
+      "order": [
+        "120702 OFF",
+        "120823 OFF",
+        "120935 OFF",
+        "121227 ON",
+        "121420 ON"
+      ]
+    },
+    {
+      "size": "2048\u00d72048",
+      "dit_s": 1.4,
+      "spacing_s": 1.4,
+      "pixel_time_s": 1.48,
+      "drops": 0,
+      "n_on": 1,
+      "n_off": 1,
+      "on": [
+        "121540"
+      ],
+      "off": [
+        "121825"
+      ],
+      "geometry": "full frame, no XSTART/YSTART",
+      "window": null,
+      "clocking": 0,
+      "n_annulus": 19333,
+      "have_background": true,
+      "channels_in_spot": [],
+      "ndr1_spot": 721.0,
+      "cds2_spot": -36.0,
+      "cds_last_spot": -95.0,
+      "reset_spot": 84.0,
+      "ndr1_back": 218.0,
+      "cds2_back": -4.0,
+      "cds_last_back": -75.0,
+      "reset_back": 82.0,
+      "repeat_on": null,
+      "repeat_off": null,
+      "crop_x0": 865,
+      "crop_y0": 825,
+      "clip": {
+        "121540": {
+          "ndr1": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        },
+        "121825": {
+          "ndr1": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "ndr2": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "last": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          },
+          "reset": {
+            "n": 4194304,
+            "frac0": 0.0,
+            "frac65535": 0.0
+          }
+        }
+      },
+      "order": [
+        "121540 ON",
+        "121825 OFF"
+      ]
+    }
+  ]
+}
