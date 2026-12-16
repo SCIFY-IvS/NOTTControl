@@ -21,6 +21,7 @@ _TEMP_GROUP_ORDER = [
     "Base plate",
     "Shield",
     "Photonic chip",
+    "Filter wheel",
     "Flat field",
     "Master",
     "Sidecar",

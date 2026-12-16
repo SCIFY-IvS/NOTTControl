@@ -43,6 +43,15 @@ def temperature_tag(opc_node_id: str) -> str | None:
     return path.split(".nott_temp.")[1].split(".stat.")[0]
 
 
+# Cold filter wheel driven by the single SMD4 in [FILTERWHEEL]
+# (Open / Closed / Spectrograph). Not an OPC ``nott_temp`` channel.
+FILTER_WHEEL_TEMP_TAG = "t_filter_wheel"
+
+# SMD4 MOTOR:T is degrees Celsius. Cryostat GUI temperatures are kelvin.
+# 0 °C = 273.15 K by definition; the offset adds no uncertainty.
+CELSIUS_TO_KELVIN = 273.15
+
+
 def temperature_group(tag: str) -> str:
     """Group name for sorting and section headers in the GUI."""
     group_prefixes = [
@@ -50,6 +59,7 @@ def temperature_group(tag: str) -> str:
         ("Base plate", "t_base_plate"),
         ("Shield", "t_shield"),
         ("Photonic chip", "t_photonic_chip"),
+        ("Filter wheel", "t_filter_wheel"),
         ("Flat field", "t_flat_field"),
         ("Master", "t_master"),
         ("Sidecar", "t_sidecar"),
@@ -71,6 +81,58 @@ def temperature_display_name(tag: str) -> str:
 def is_vote_temperature_tag(tag: str) -> bool:
     """True for consolidated vote sensors (one reading per device group)."""
     return tag.endswith("_vote")
+
+
+def filter_wheel_celsius_to_kelvin(celsius) -> float | None:
+    """Convert an SMD4 ``MOTOR:T`` reading (°C) to kelvin.
+
+    The filter-wheel driver reports degrees Celsius. The cryostat temperature
+    panel displays kelvin, so the dashboard uses the same unit as the detector
+    and bench sensors. Sensor uncertainty is not reported by the driver.
+    """
+    value = coerce_sensor_value(celsius)
+    if value is None:
+        return None
+    kelvin = value + CELSIUS_TO_KELVIN
+    if not math.isfinite(kelvin):
+        return None
+    return kelvin
+
+
+def with_filter_wheel_temperature(
+    tags: list[str],
+    display_names: list[str],
+) -> tuple[list[str], list[str]]:
+    """Append the cold-filter-wheel tag once, preserving existing sensors."""
+    if FILTER_WHEEL_TEMP_TAG in tags:
+        return list(tags), list(display_names)
+    return (
+        [*tags, FILTER_WHEEL_TEMP_TAG],
+        [*display_names, temperature_display_name(FILTER_WHEEL_TEMP_TAG)],
+    )
+
+
+def align_filter_wheel_temperature(
+    tags: list[str],
+    values: list,
+    kelvin: float | None,
+) -> list:
+    """Place ``kelvin`` on the filter-wheel tag and keep values aligned with tags.
+
+    OPC polls are one entry shorter than ``tags`` after the filter-wheel tag
+    is appended. A missing or failed wheel read is ``None`` (the panel shows
+    an em dash).
+    """
+    if FILTER_WHEEL_TEMP_TAG not in tags:
+        return list(values)
+    aligned = list(values)
+    missing = len(tags) - len(aligned)
+    if missing > 0:
+        aligned.extend([None] * missing)
+    elif missing < 0:
+        aligned = aligned[: len(tags)]
+    aligned[tags.index(FILTER_WHEEL_TEMP_TAG)] = kelvin
+    return aligned
 
 
 def filter_temperature_sensors(

@@ -21,6 +21,7 @@ from nottcontrol.camera.macie.h2rg_gui import (
     _channel_window,
     acquire_archive_science_params,
     apply_window_geometry,
+    window_mode_index,
     science_image_for_archive,
     central_value_median,
     cube_reset_kwargs,
@@ -89,6 +90,8 @@ class StripeWindowTests(unittest.TestCase):
     def test_center_xy_presets(self) -> None:
         by_label = {mode.label: mode for mode in WINDOW_MODES}
         for label, size in (
+            ("Center 32x32", 32),
+            ("Center 64x64", 64),
             ("Center 128x128", 128),
             ("Center 256x256", 256),
             ("Center 512x512", 512),
@@ -100,6 +103,21 @@ class StripeWindowTests(unittest.TestCase):
             self.assertEqual(
                 (mode.x1, mode.x2, mode.y1, mode.y2),
                 _centered_window(size),
+            )
+        # 0-based inclusive corners on the 2048 array. Each label is unique
+        # and window_mode_index maps that geometry back to the same entry.
+        labels = [mode.label for mode in WINDOW_MODES]
+        for label, bounds in (
+            ("Center 64x64", (992, 1055, 992, 1055)),
+            ("Center 32x32", (1008, 1039, 1008, 1039)),
+        ):
+            mode = by_label[label]
+            self.assertEqual(labels.count(label), 1)
+            self.assertEqual((mode.x1, mode.x2, mode.y1, mode.y2), bounds)
+            index = labels.index(label)
+            self.assertEqual(
+                window_mode_index(True, True, mode.x1, mode.x2, mode.y1, mode.y2),
+                index,
             )
 
     def test_photonic_chip_window(self) -> None:
@@ -670,6 +688,14 @@ class ApplyWindowGeometryTests(unittest.TestCase):
         )
         self.assertTrue(sc.y_window)
         self.assertFalse(sc.x_window)
+
+        for label, bounds in (
+            ("Center 64x64", (True, True, 992, 1055, 992, 1055)),
+            ("Center 32x32", (True, True, 1008, 1039, 1008, 1039)),
+        ):
+            mode = next(item for item in WINDOW_MODES if item.label == label)
+            apply_window_geometry(macie, mode)
+            self.assertEqual(macie.args, bounds)
 
     def test_exposure_reconfigure_is_followed_by_geometry_latch(self) -> None:
         """Set/Acquire/Live share _apply_exposure_settings; it must relatch.

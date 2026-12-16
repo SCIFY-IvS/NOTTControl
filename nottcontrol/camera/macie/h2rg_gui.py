@@ -317,6 +317,8 @@ def _build_window_modes(array_size: int = H2RG_ARRAY_SIZE) -> tuple[WindowMode, 
         WindowMode("Center 512x512", True, True, *_centered_window(512, array_size)),
         WindowMode("Center 256x256", True, True, *_centered_window(256, array_size)),
         WindowMode("Center 128x128", True, True, *_centered_window(128, array_size)),
+        WindowMode("Center 64x64", True, True, *_centered_window(64, array_size)),
+        WindowMode("Center 32x32", True, True, *_centered_window(32, array_size)),
     )
 
 

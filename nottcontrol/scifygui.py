@@ -18,8 +18,15 @@ from nottcontrol.sensors import (
     load_pressure_sensors,
     load_cryo_status_config,
     coerce_sensor_value,
+    align_filter_wheel_temperature,
     filter_temperature_sensors,
+    filter_wheel_celsius_to_kelvin,
     is_vote_temperature_tag,
+    with_filter_wheel_temperature,
+)
+from nottcontrol.components.filterwheel.SMD_driver_ethernet import (
+    FILTER_WHEEL_GUI_READ_TIMEOUT_S,
+    read_filter_wheel_temperature_c,
 )
 from nottcontrol.components.cryo_temp_panel import (
     CryoPressurePanel,
@@ -170,6 +177,17 @@ class MainWindow(QMainWindow):
             self.temp_display_names,
             self.temp_tags,
             tag_filter=is_vote_temperature_tag,
+        )
+        # Cold filter wheel is SMD4 MOTOR:T, not an OPC vote sensor.
+        # Append it after the vote filter so the dashboard still shows it.
+        self.temp_tags, self.temp_display_names = with_filter_wheel_temperature(
+            self.temp_tags, self.temp_display_names
+        )
+        (
+            self.dashboard_temp_tags,
+            self.dashboard_temp_display_names,
+        ) = with_filter_wheel_temperature(
+            self.dashboard_temp_tags, self.dashboard_temp_display_names
         )
         (
             self.pressure_opc_nodes,
@@ -710,9 +728,14 @@ class MainWindow(QMainWindow):
         try:
             sensor_values = self.opcua_conn_cry.read_nodes(self.sensor_opc_nodes)
             values_by_node = dict(zip(self.sensor_opc_nodes, sensor_values))
+            temp_values = align_filter_wheel_temperature(
+                self.temp_tags,
+                [values_by_node[node] for node in self.temp_opc_nodes],
+                self._read_filter_wheel_temperature_k(),
+            )
             self._cryo_cache = {
                 "sensor_values": sensor_values,
-                "temp_values": [values_by_node[node] for node in self.temp_opc_nodes],
+                "temp_values": temp_values,
                 "pressure_values": [
                     values_by_node[node] for node in self.pressure_opc_nodes
                 ],
@@ -730,6 +753,29 @@ class MainWindow(QMainWindow):
 
     def get_cryo_cache(self) -> dict:
         return self._cryo_cache
+
+    def _read_filter_wheel_temperature_k(self) -> float | None:
+        """Cold-filter-wheel motor temperature (SMD4 MOTOR:T), in kelvin.
+
+        Reuses the open filter-wheel window's driver so the dashboard does
+        not open a second TCP session. Otherwise opens a short-lived session
+        to the [FILTERWHEEL] host. A failed read leaves the label blank.
+        """
+        try:
+            window = self.filterwheel_window
+            driver = getattr(window, "driver", None) if window is not None else None
+            if driver is not None:
+                celsius = driver.get_temperature()
+            else:
+                ip = config["FILTERWHEEL"]["ip"]
+                port = int(config["FILTERWHEEL"]["port"])
+                celsius = read_filter_wheel_temperature_c(
+                    ip, port, timeout_s=FILTER_WHEEL_GUI_READ_TIMEOUT_S
+                )
+        except Exception as exc:
+            print(f"Filter wheel temperature: {exc}")
+            return None
+        return filter_wheel_celsius_to_kelvin(celsius)
 
     def _apply_cryo_cache_to_display(self) -> None:
         cache = self._cryo_cache

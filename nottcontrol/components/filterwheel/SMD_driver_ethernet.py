@@ -4,18 +4,26 @@ from datetime import datetime
 
 #Communication protocol is described here: https://bookstack.vps-da8d40f3.arunmicro.com/books/smd4-user-manual/page/communications-protocol
 # We always assume the motor is driven in unit 'steps'!
+
+# Dashboard temperature poll runs on the GUI thread. Shorter than the 10 s
+# control-window default so an unreachable wheel does not freeze that refresh.
+FILTER_WHEEL_GUI_READ_TIMEOUT_S = 3.0
+
+
 class SMD_driver_ethernet:
-    def __init__(self, ip, port=11312):
+    def __init__(self, ip, port=11312, *, connect: bool = True, timeout_s: float = 10):
         self.ip = ip
         self.port = port
+        self.timeout_s = timeout_s
 
-        #Check the connection
-        self.get_status()
+        #Check the connection (skipped for a one-shot temperature read)
+        if connect:
+            self.get_status()
     
     def _send_message(self, msg):
         #For now, create and destroy the socket for each message
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            s.settimeout(10)
+            s.settimeout(self.timeout_s)
             s.connect((self.ip, self.port))
             print(f"Sending message: {msg}")
             s.sendall(msg.encode())
@@ -135,7 +143,11 @@ class SMD_driver_ethernet:
         return int(uptime_str)
     
     def get_temperature(self):
-        #Unit is degrees Celcius
+        """Motor temperature from SMD4 ``MOTOR:T``, in degrees Celsius.
+
+        This is the only filter-wheel temperature the control software reads.
+        The cryo PLC does not publish a separate filter-wheel diode.
+        """
         temp_str = self._send_and_parse_message("MOTOR:T\r\n")[0]
         return float(temp_str)
     
@@ -241,3 +253,15 @@ class SMD_driver_ethernet:
     def is_error_active(self):
         int_err_status = int(self.estatus, 16)
         return int_err_status != 0
+
+
+def read_filter_wheel_temperature_c(
+    ip: str, port: int, timeout_s: float = FILTER_WHEEL_GUI_READ_TIMEOUT_S
+) -> float:
+    """Read ``MOTOR:T`` (°C) without the status check used by the control window.
+
+    Raises if the controller does not answer. Does not open a second session
+    when the caller already holds an ``SMD_driver_ethernet``.
+    """
+    driver = SMD_driver_ethernet(ip, int(port), connect=False, timeout_s=timeout_s)
+    return driver.get_temperature()
