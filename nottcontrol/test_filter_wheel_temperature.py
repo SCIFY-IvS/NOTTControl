@@ -7,9 +7,13 @@ These tests never open a socket and never construct the live main window.
 
 from __future__ import annotations
 
+import io
 import os
+import socket
 import sys
+import time
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -55,6 +59,7 @@ from PyQt5.QtWidgets import QApplication, QLabel
 from nottcontrol import sensor_config_path
 from nottcontrol.components.cryo_temp_panel import CryoTemperaturePanel
 from nottcontrol.components.filterwheel.SMD_driver_ethernet import (
+    FILTER_WHEEL_GUI_READ_TIMEOUT_S,
     SMD_driver_ethernet,
     read_filter_wheel_temperature_c,
 )
@@ -89,11 +94,12 @@ class _FakeSocket:
 
     sent: bytes = b""
     instances: list["_FakeSocket"] = []
+    reply: bytes = b"0,0,-233.15\r\n"
 
     def __init__(self, *args, **kwargs):
         self.timeout = None
         self.peer = None
-        self._pending = b"0,0,-233.15\r\n"
+        self._pending = type(self).reply
         _FakeSocket.instances.append(self)
 
     def __enter__(self):
@@ -117,6 +123,13 @@ class _FakeSocket:
 
 
 class FilterWheelTemperatureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        _FakeSocket.reply = b"0,0,-233.15\r\n"
+        _FakeSocket.sent = b""
+        _FakeSocket.instances = []
+        if SMD_driver_ethernet._io_lock.locked():
+            SMD_driver_ethernet._io_lock.release()
+
     def test_motor_t_is_celsius_and_panel_unit_is_kelvin(self) -> None:
         # -233.15 °C is 40.00 K. The offset is exactly 273.15 K.
         self.assertAlmostEqual(filter_wheel_celsius_to_kelvin(-233.15), 40.0)
@@ -226,8 +239,9 @@ class FilterWheelTemperatureTests(unittest.TestCase):
             def __init__(self):
                 self.calls = 0
 
-            def get_temperature(self):
+            def get_temperature(self, *, quiet: bool = False):
                 self.calls += 1
+                self.quiet = quiet
                 return -233.15
 
         driver = _Driver()
@@ -242,11 +256,14 @@ class FilterWheelTemperatureTests(unittest.TestCase):
         self.assertAlmostEqual(kelvin, 40.0)
         self.assertEqual(driver.calls, 1)
 
-        def _boom(self):
+        def _boom(self, *, quiet: bool = False):
             raise OSError("filter wheel offline")
 
         driver.get_temperature = _boom.__get__(driver)
-        self.assertIsNone(MainWindow._read_filter_wheel_temperature_k(gui))
+        with redirect_stdout(io.StringIO()) as logged:
+            self.assertIsNone(MainWindow._read_filter_wheel_temperature_k(gui))
+        self.assertNotIn("Filter wheel temperature", logged.getvalue())
+        self.assertNotIn("Socket closed", logged.getvalue())
 
         gui.filterwheel_window = None
         with patch(
@@ -269,6 +286,136 @@ class FilterWheelTemperatureTests(unittest.TestCase):
             self.assertAlmostEqual(quiet.get_temperature(), -233.15)
         self.assertIn(b"MOTOR:T\r\n", _FakeSocket.sent)
         self.assertNotIn(b"SYS:FLAGS\r\n", _FakeSocket.sent)
+
+    def _read_celsius(self, reply: bytes) -> float:
+        _FakeSocket.sent = b""
+        _FakeSocket.instances = []
+        _FakeSocket.reply = reply
+        with patch(
+            "nottcontrol.components.filterwheel.SMD_driver_ethernet.socket.socket",
+            _FakeSocket,
+        ):
+            return read_filter_wheel_temperature_c("192.0.2.10", 11312, quiet=True)
+
+    def test_motor_t_accepts_lf_cr_or_a_close_after_the_payload(self) -> None:
+        # Manual body is ``0x0000,0x0000,25`` then CR LF. Ethernet also
+        # closes after LF, CR, or the payload alone.
+        for reply in (
+            b"0x0000,0x0000,25\r\n",
+            b"0x0000,0x0000,25\n",
+            b"0x0000,0x0000,25\r",
+            b"0x0000,0x0000,25",
+        ):
+            with self.subTest(reply=reply):
+                self.assertAlmostEqual(self._read_celsius(reply), 25.0)
+
+    def test_empty_close_is_a_skip_and_does_not_open_a_second_session(self) -> None:
+        from nottcontrol.scifygui import MainWindow
+
+        self.assertLessEqual(FILTER_WHEEL_GUI_READ_TIMEOUT_S, 0.5)
+        _FakeSocket.reply = b""
+        _FakeSocket.sent = b""
+        _FakeSocket.instances = []
+        gui = type("Gui", (), {"filterwheel_window": None})()
+        logged = io.StringIO()
+        with patch(
+            "nottcontrol.components.filterwheel.SMD_driver_ethernet.socket.socket",
+            _FakeSocket,
+        ), redirect_stdout(logged):
+            self.assertIsNone(MainWindow._read_filter_wheel_temperature_k(gui))
+        self.assertEqual(len(_FakeSocket.instances), 1)
+        self.assertNotIn("Socket closed before delimiter", logged.getvalue())
+        self.assertNotIn("Sending message", logged.getvalue())
+
+        constructed: list[int] = []
+
+        class _MustNotConnect:
+            def __init__(self, *args, **kwargs):
+                constructed.append(1)
+                raise AssertionError("opened a second SMD4 session")
+
+        driver = SMD_driver_ethernet("192.0.2.10", 11312, connect=False)
+        self.assertTrue(SMD_driver_ethernet._io_lock.acquire(blocking=False))
+        try:
+            window = type("Window", (), {"driver": driver})()
+            gui = type("Gui", (), {"filterwheel_window": window})()
+            with patch(
+                "nottcontrol.components.filterwheel.SMD_driver_ethernet.socket.socket",
+                _MustNotConnect,
+            ):
+                self.assertIsNone(MainWindow._read_filter_wheel_temperature_k(gui))
+            gui.filterwheel_window = None
+            with patch(
+                "nottcontrol.components.filterwheel.SMD_driver_ethernet.socket.socket",
+                _MustNotConnect,
+            ):
+                self.assertIsNone(MainWindow._read_filter_wheel_temperature_k(gui))
+        finally:
+            SMD_driver_ethernet._io_lock.release()
+        self.assertEqual(constructed, [])
+
+    def test_refresh_status_returns_when_motor_t_would_block(self) -> None:
+        from nottcontrol.scifygui import MainWindow
+
+        class _HangingSocket:
+            """Would stall refresh_status if the dashboard timeout were long."""
+
+            def __init__(self, *args, **kwargs):
+                self.timeout = None
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def settimeout(self, timeout):
+                self.timeout = timeout
+
+            def connect(self, peer):
+                self.peer = peer
+
+            def sendall(self, payload: bytes):
+                return None
+
+            def recv(self, _size: int) -> bytes:
+                if self.timeout is None or self.timeout > 1.0:
+                    time.sleep(5)
+                raise socket.timeout("timed out")
+
+        class _Gui:
+            filterwheel_window = None
+            kelvin = "unset"
+
+            def load_dl_status(self):
+                return None
+
+            def load_tt_status(self):
+                return None
+
+            def load_shutter_status(self):
+                return None
+
+            def load_camera_status(self):
+                return None
+
+            def _poll_cryo_opc(self):
+                self.kelvin = MainWindow._read_filter_wheel_temperature_k(self)
+                return True
+
+            def _apply_cryo_cache_to_display(self):
+                return None
+
+        gui = _Gui()
+        started = time.perf_counter()
+        with patch(
+            "nottcontrol.components.filterwheel.SMD_driver_ethernet.socket.socket",
+            _HangingSocket,
+        ), redirect_stdout(io.StringIO()):
+            MainWindow.refresh_status(gui)
+        elapsed = time.perf_counter() - started
+        self.assertIsNone(gui.kelvin)
+        self.assertLess(elapsed, 1.0)
 
 
 if __name__ == "__main__":

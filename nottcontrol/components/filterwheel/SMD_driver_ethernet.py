@@ -1,16 +1,41 @@
 import socket
+import threading
 import time
 from datetime import datetime
 
 #Communication protocol is described here: https://bookstack.vps-da8d40f3.arunmicro.com/books/smd4-user-manual/page/communications-protocol
 # We always assume the motor is driven in unit 'steps'!
+# Replies are defined as CR LF (0x0D, 0x0A). On ethernet the same body often
+# arrives with LF only, CR only, or with the peer closing after the payload.
+# Waiting solely for CR LF then treats that close as a hard error and blocks
+# the GUI until the timeout.
 
-# Dashboard temperature poll runs on the GUI thread. Shorter than the 10 s
-# control-window default so an unreachable wheel does not freeze that refresh.
-FILTER_WHEEL_GUI_READ_TIMEOUT_S = 3.0
+# Dashboard temperature poll runs on the GUI thread. A slow or missing
+# MOTOR:T reply is skipped; this is not the 10 s control-window timeout.
+FILTER_WHEEL_GUI_READ_TIMEOUT_S = 0.5
+
+
+class SMDSessionBusy(Exception):
+    """The SMD4 already has a TCP session open. Do not open another."""
+
+
+def _split_smd_reply(buffer: bytes) -> bytes | None:
+    """Return the reply body if a CR or LF terminator is present."""
+    cr = buffer.find(b"\r")
+    lf = buffer.find(b"\n")
+    if cr < 0 and lf < 0:
+        return None
+    if cr < 0 or (lf >= 0 and lf < cr):
+        end = lf
+    else:
+        end = cr
+    return buffer[:end]
 
 
 class SMD_driver_ethernet:
+    # One TCP client at a time. A second connect while this is held is skipped.
+    _io_lock = threading.Lock()
+
     def __init__(self, ip, port=11312, *, connect: bool = True, timeout_s: float = 10):
         self.ip = ip
         self.port = port
@@ -19,13 +44,24 @@ class SMD_driver_ethernet:
         #Check the connection (skipped for a one-shot temperature read)
         if connect:
             self.get_status()
-    
-    def _send_message(self, msg):
+
+    def _send_message(self, msg, *, quiet: bool = False):
+        if not SMD_driver_ethernet._io_lock.acquire(blocking=False):
+            raise SMDSessionBusy(
+                "SMD4 session already open; not opening a second connection"
+            )
+        try:
+            return self._send_message_locked(msg, quiet=quiet)
+        finally:
+            SMD_driver_ethernet._io_lock.release()
+
+    def _send_message_locked(self, msg, *, quiet: bool = False):
         #For now, create and destroy the socket for each message
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             s.settimeout(self.timeout_s)
             s.connect((self.ip, self.port))
-            print(f"Sending message: {msg}")
+            if not quiet:
+                print(f"Sending message: {msg}")
             s.sendall(msg.encode())
             if msg.startswith("SYS:FLAGSV"):
                 #This one has multiple line breaks so use a sleep statement to ensure you have the whole answer
@@ -34,38 +70,53 @@ class SMD_driver_ethernet:
             else:
                 #Otherwise, read until you get a line break
                 answer = self.recv_until_end_of_message(s).decode()
-        
-        print(f"Answer: {answer}")
+
+        if not quiet:
+            print(f"Answer: {answer}")
         return answer
-    
+
     def recv_until_end_of_message(self, sock: socket.socket) -> bytes:
+        """Read one reply. CR LF, LF, CR, or a close after the payload all count.
+
+        An empty close means there was no reply (the controller often does
+        this when another client already holds the session). A timeout with
+        no bytes is the same kind of skip, not a reason to keep waiting.
+        """
         buffer = bytearray()
-
         while True:
-            chunk = sock.recv(1024)
+            line = _split_smd_reply(buffer)
+            if line is not None:
+                return line
+            try:
+                chunk = sock.recv(1024)
+            except socket.timeout as exc:
+                if buffer.strip():
+                    return bytes(buffer.strip())
+                raise TimeoutError("SMD4 reply timed out") from exc
             if not chunk:
-                raise ConnectionError("Socket closed before delimiter was received")
-
+                if buffer.strip():
+                    return bytes(buffer.strip())
+                raise ConnectionError(
+                    "SMD4 closed the socket with no reply"
+                )
             buffer.extend(chunk)
-
-            pos = buffer.find(b"\r\n")
-            if pos != -1:
-                return bytes(buffer[:pos])
     
-    def _send_and_parse_message(self, msg):
+    def _send_and_parse_message(self, msg, *, quiet: bool = False):
         # See documentation at https://bookstack.vps-da8d40f3.arunmicro.com/books/smd4-user-manual/page/communications-protocol
         # Responses are in the form <address prefix>,<SFLAGS>,<EFLAGS>,<data 1>,<data 2>,<data n>…<CR><LF>
         # address prefix is optional, and we assume it is not used
         # Error response is <address prefix>,<SFLAGS>,<EFLAGS>,<error code><CR><LF>
 
-        answer = self._send_message(msg)
+        answer = self._send_message(msg, quiet=quiet)
         answer = answer.removesuffix("\r\n")
 
         if answer == "":
             #It seems that when the connection is held by another source, we can still connect the socket, but there is no reply
             raise Exception("No answer received - please check if the connection to the filterwheel is held by another source")
 
-        tokens = answer.split(",")
+        tokens = [part.strip() for part in answer.split(",")]
+        if len(tokens) < 2:
+            raise ConnectionError(f"Incomplete SMD4 reply: {answer!r}")
         flags = tokens[0]
         self.status = flags
         eflags = tokens[1]
@@ -142,14 +193,20 @@ class SMD_driver_ethernet:
         uptime_str = self._send_and_parse_message("SYS:UPTIME\r\n")[0]
         return int(uptime_str)
     
-    def get_temperature(self):
+    def get_temperature(self, *, quiet: bool = False):
         """Motor temperature from SMD4 ``MOTOR:T``, in degrees Celsius.
 
         This is the only filter-wheel temperature the control software reads.
         The cryo PLC does not publish a separate filter-wheel diode.
+        The manual example reply is ``0x0000,0x0000,25`` then CR LF.
+        ``quiet`` suppresses the per-command log used by the control window;
+        the dashboard poll sets it so a missing reply is not printed every
+        status refresh.
         """
-        temp_str = self._send_and_parse_message("MOTOR:T\r\n")[0]
-        return float(temp_str)
+        results = self._send_and_parse_message("MOTOR:T\r\n", quiet=quiet)
+        if not results:
+            raise ConnectionError("MOTOR:T reply had no temperature")
+        return float(results[0])
     
     def get_acceleration_current(self):
         #Unit is A
@@ -256,12 +313,17 @@ class SMD_driver_ethernet:
 
 
 def read_filter_wheel_temperature_c(
-    ip: str, port: int, timeout_s: float = FILTER_WHEEL_GUI_READ_TIMEOUT_S
+    ip: str,
+    port: int,
+    timeout_s: float = FILTER_WHEEL_GUI_READ_TIMEOUT_S,
+    *,
+    quiet: bool = False,
 ) -> float:
     """Read ``MOTOR:T`` (°C) without the status check used by the control window.
 
-    Raises if the controller does not answer. Does not open a second session
-    when the caller already holds an ``SMD_driver_ethernet``.
+    Raises if the controller does not answer, if the reply times out, or if
+    another session already holds the SMD4 (``SMDSessionBusy``). Does not
+    open a socket in that last case.
     """
     driver = SMD_driver_ethernet(ip, int(port), connect=False, timeout_s=timeout_s)
-    return driver.get_temperature()
+    return driver.get_temperature(quiet=quiet)

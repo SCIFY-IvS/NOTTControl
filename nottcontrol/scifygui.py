@@ -758,22 +758,26 @@ class MainWindow(QMainWindow):
         """Cold-filter-wheel motor temperature (SMD4 MOTOR:T), in kelvin.
 
         Reuses the open filter-wheel window's driver so the dashboard does
-        not open a second TCP session. Otherwise opens a short-lived session
-        to the [FILTERWHEEL] host. A failed read leaves the label blank.
+        not open a second TCP session. Otherwise opens one short-lived
+        session. A missing, closed, or slow reply is skipped: the panel
+        keeps the em dash and ``refresh_status`` returns. Failures are not
+        printed on every pass.
         """
         try:
             window = self.filterwheel_window
             driver = getattr(window, "driver", None) if window is not None else None
             if driver is not None:
-                celsius = driver.get_temperature()
+                celsius = driver.get_temperature(quiet=True)
             else:
                 ip = config["FILTERWHEEL"]["ip"]
                 port = int(config["FILTERWHEEL"]["port"])
                 celsius = read_filter_wheel_temperature_c(
-                    ip, port, timeout_s=FILTER_WHEEL_GUI_READ_TIMEOUT_S
+                    ip,
+                    port,
+                    timeout_s=FILTER_WHEEL_GUI_READ_TIMEOUT_S,
+                    quiet=True,
                 )
-        except Exception as exc:
-            print(f"Filter wheel temperature: {exc}")
+        except Exception:
             return None
         return filter_wheel_celsius_to_kelvin(celsius)
 
