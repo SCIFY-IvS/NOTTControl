@@ -406,6 +406,9 @@ class FilterWheelTemperatureTests(unittest.TestCase):
             def _apply_cryo_cache_to_display(self):
                 return None
 
+            def _refresh_filter_wheel_position(self):
+                return None
+
         gui = _Gui()
         started = time.perf_counter()
         with patch(

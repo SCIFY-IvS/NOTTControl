@@ -51,8 +51,8 @@
      <rect>
       <x>220</x>
       <y>100</y>
-      <width>121</width>
-      <height>16</height>
+      <width>360</width>
+      <height>22</height>
      </rect>
     </property>
     <property name="text">
@@ -103,7 +103,7 @@
      <rect>
       <x>220</x>
       <y>180</y>
-      <width>111</width>
+      <width>280</width>
       <height>32</height>
      </rect>
     </property>

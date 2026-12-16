@@ -128,8 +128,8 @@ class SMD_driver_ethernet:
             raise Exception(f"Exception from filterwheel: {results[0]}")
         return results
     
-    def get_position(self):
-        pos_string = self._send_and_parse_message(f"MOTOR:PACT\r\n")[0]
+    def get_position(self, *, quiet: bool = False):
+        pos_string = self._send_and_parse_message("MOTOR:PACT\r\n", quiet=quiet)[0]
         return float(pos_string)
 
     def set_position(self, pos):
@@ -327,3 +327,19 @@ def read_filter_wheel_temperature_c(
     """
     driver = SMD_driver_ethernet(ip, int(port), connect=False, timeout_s=timeout_s)
     return driver.get_temperature(quiet=quiet)
+
+
+def read_filter_wheel_position_steps(
+    ip: str,
+    port: int,
+    timeout_s: float = FILTER_WHEEL_GUI_READ_TIMEOUT_S,
+    *,
+    quiet: bool = False,
+) -> float:
+    """Read ``MOTOR:PACT`` (steps) without the control-window status check.
+
+    Same session rule as the temperature read: a busy, closed, or slow
+    socket raises, and a second connection is not opened.
+    """
+    driver = SMD_driver_ethernet(ip, int(port), connect=False, timeout_s=timeout_s)
+    return driver.get_position(quiet=quiet)

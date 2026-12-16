@@ -26,8 +26,11 @@ from nottcontrol.sensors import (
 )
 from nottcontrol.components.filterwheel.SMD_driver_ethernet import (
     FILTER_WHEEL_GUI_READ_TIMEOUT_S,
+    read_filter_wheel_position_steps,
     read_filter_wheel_temperature_c,
 )
+from nottcontrol.components.filterwheel_position_panel import FilterWheelPositionPanel
+from nottcontrol.filterwheel_positions import load_filter_wheel_positions
 from nottcontrol.components.cryo_temp_panel import (
     CryoPressurePanel,
     CryoTemperaturePanel,
@@ -98,6 +101,7 @@ DL_PANEL_H = 165
 PRESSURE_PANEL_H = 200
 TT_PANEL_H = 285
 SHUTTER_PANEL_H = 165
+FILTER_WHEEL_PANEL_H = 72
 TEMP_PANEL_H = 96
 CAMERA_PANEL_H = 140
 NAV_BUTTONS_TOP_Y = 118
@@ -223,6 +227,9 @@ class MainWindow(QMainWindow):
             self.dashboard_temp_display_names,
             compact=True,
         )
+        self.filter_wheel_position_panel = FilterWheelPositionPanel(
+            load_filter_wheel_positions(), self.ui.centralwidget
+        )
         self._layout_dashboard_panels()
 
         for widget in (
@@ -257,6 +264,7 @@ class MainWindow(QMainWindow):
             print(f"Initial ICS status load skipped (OPC offline?): {e}")
         self._poll_cryo_opc()
         self._apply_cryo_cache_to_display()
+        self._refresh_filter_wheel_position()
 
         self.t = QTimer()
         self.t.timeout.connect(self.refresh_status)
@@ -297,6 +305,12 @@ class MainWindow(QMainWindow):
         shutter_h = self._panel_height(self.shutter_status_panel, SHUTTER_PANEL_H)
         self.shutter_status_panel.setGeometry(right_x, y_right, right_w, shutter_h)
         y_right += shutter_h + gap
+
+        wheel_h = self._panel_height(
+            self.filter_wheel_position_panel, FILTER_WHEEL_PANEL_H
+        )
+        self.filter_wheel_position_panel.setGeometry(right_x, y_right, right_w, wheel_h)
+        y_right += wheel_h + gap
 
         temp_base_h = cryo_temp_panel_height(
             len(self.dashboard_temp_tags), columns=2, dense=True
@@ -529,6 +543,7 @@ class MainWindow(QMainWindow):
             self.load_camera_status()
             if self._poll_cryo_opc():
                 self._apply_cryo_cache_to_display()
+            self._refresh_filter_wheel_position()
         except Exception as e:
             print(e)
 
@@ -780,6 +795,32 @@ class MainWindow(QMainWindow):
         except Exception:
             return None
         return filter_wheel_celsius_to_kelvin(celsius)
+
+    def _refresh_filter_wheel_position(self) -> None:
+        """Update the cold-wheel position row. A failed read stays a dash."""
+        self.filter_wheel_position_panel.set_steps(
+            self._read_filter_wheel_position_steps()
+        )
+
+    def _read_filter_wheel_position_steps(self) -> float | None:
+        """Steps from the open window's last read, or one short MOTOR:PACT.
+
+        The open filter-wheel window already polls the driver. Reusing that
+        reading avoids a second TCP session. With the window closed, a
+        missing or slow reply is skipped and this returns.
+        """
+        window = self.filterwheel_window
+        if window is not None:
+            return getattr(window, "last_position_steps", None)
+        try:
+            return read_filter_wheel_position_steps(
+                config["FILTERWHEEL"]["ip"],
+                int(config["FILTERWHEEL"]["port"]),
+                timeout_s=FILTER_WHEEL_GUI_READ_TIMEOUT_S,
+                quiet=True,
+            )
+        except Exception:
+            return None
 
     def _apply_cryo_cache_to_display(self) -> None:
         cache = self._cryo_cache
